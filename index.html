@@ -5,34 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1f2540">
+<meta name="theme-color" content="#dbe7e4">
 <title>Анкета перед консультацией</title>
 <style>
-:root{--bg:#1f2540;--ink:#f1f0f7;--mut:#b4b9d3;--line:#4a5380;--card:#293052;--sel:#454c78;--ac:#f2c879;--on:#2a2410;--h:Georgia,"Times New Roman",serif}
+:root{--bg:#dbe7e4;--ink:#17383a;--mut:#3d5a5a;--line:#8fadA8;--card:#fff;--ac:#8a4f63;--h:system-ui,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg);color-scheme:dark}
-body{font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
-.bar{height:4px;border-radius:4px;background:var(--line);margin-bottom:24px;flex:none}
-.bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--ac);transition:width .25s}
+html{background:var(--bg);color-scheme:light}
+body{font:17px/1.45 var(--h);color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+/* Ход анкеты: кресло клиента едет по полу к креслу психолога */
+.bar{position:relative;height:46px;border-bottom:3px solid var(--ink);margin-bottom:22px;flex:none}
+.bar svg{position:absolute;bottom:0;width:34px;height:42px}
+.bar .me{left:calc(var(--p,0)*(100% - 76px));transition:left .45s ease-out}
+.bar .you{right:0;transform:scaleX(-1)}
+.me{--c1:#8a4f63;--c2:#a8667e;--c3:#6f3b4e}
+.you{--c1:#2f6f70;--c2:#43908d;--c3:#225657}
+.room{display:block;width:100%;max-height:25vh;margin:0 auto 16px}
+.lit .shade{fill:#e3a83c}.lit .beam{opacity:.85;animation:on 1.1s .25s backwards}
+.shade{fill:#7f9c98}.beam{fill:#f4dc9c;opacity:0}
+@keyframes on{from{opacity:0}}
 main{flex:1}
-h1{font:500 27px/1.25 var(--h);margin-bottom:12px;text-wrap:balance;outline:0}
+main.mid{display:flex;flex-direction:column;justify-content:center}
+.mid .room{margin-bottom:28px;max-height:none}
+h1{font:650 26px/1.22 var(--h);letter-spacing:-.01em;margin-bottom:12px;text-wrap:pretty;outline:0}
 p{color:var(--mut);margin-bottom:16px;font-size:16px}
-label{display:block;font-weight:500;margin-bottom:16px}
-input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:13px 17px}
-textarea{min-height:130px;resize:vertical}
-.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 18px;margin-bottom:9px;font:inherit;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:24px;cursor:pointer}
-.opt[aria-pressed=true]{background:var(--sel);border-color:var(--ac)}
-.chk::before{content:"";flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mut);font:600 16px/22px system-ui;text-align:center}
-.chk[aria-pressed=true]::before{content:"✓";background:var(--ac);border-color:var(--ac);color:var(--on)}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;margin-bottom:9px;font:inherit;text-align:left;color:inherit;background:var(--card);border:1.5px solid transparent;border-radius:10px;cursor:pointer}
+@media(hover:hover){.opt:hover{border-color:var(--ink)}}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt[aria-pressed=true]:not(.chk)::after{content:"✓";margin-left:auto;color:#f0c469;font-weight:700}
+.chk::before{content:"";flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mut);font:700 16px/22px var(--h);text-align:center}
+.chk[aria-pressed=true]::before{content:"✓";background:#f0c469;border-color:#f0c469;color:var(--ink)}
 .sc{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:8px}
-.sc .opt{min-height:50px;padding:0;margin:0;justify-content:center;border-radius:12px}
+.sc .opt{min-height:50px;padding:0;margin:0;justify-content:center}
+.sc .opt[aria-pressed=true]::after{content:none}
 .ends{display:flex;justify-content:space-between}
-.err{color:#ffc2b8}
-footer{display:flex;gap:10px;margin-top:22px}
-footer button{min-height:56px;border-radius:28px;font:500 17px system-ui,"Segoe UI",sans-serif;cursor:pointer;border:0}
-#back{background:none;color:var(--ink);border:1px solid var(--line);padding:0 22px}
-#next{flex:1;background:var(--ac);color:var(--on)}
-#next:disabled{opacity:.4;cursor:not-allowed}
+.err{color:#96261d;font-weight:600}
+footer{display:flex;gap:10px;margin-top:20px}
+footer button{min-height:56px;border-radius:10px;font:600 17px var(--h);cursor:pointer;border:0}
+#back{background:none;color:var(--ink);padding:0 20px}
+#next{flex:1;background:var(--ac);color:#fff}
+#next:disabled{background:#b9cbc7;color:#4a6664;cursor:not-allowed}
 .src{color:var(--mut);font-size:13px}
 .src summary{cursor:pointer;padding:8px 0}
 .src p{font-size:13px;margin-bottom:8px}
@@ -40,11 +55,15 @@ footer button{min-height:56px;border-radius:28px;font:500 17px system-ui,"Segoe 
 h1:focus-visible{outline:0}
 .hp{position:absolute;left:-9999px}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-height:700px){.room{max-height:17vh}}
+@media(min-width:700px){body{padding-top:7vh}main{flex:none}.room{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="16 52 102 124">
+<path d="M37 152v24M100 152v24" stroke="#17383a" stroke-width="5"/><path d="M30 80q0-26 24-26h24q17 0 19 22l6 52H34Z" fill="var(--c1)"/><rect x="28" y="116" width="86" height="37" rx="13" fill="var(--c2)"/><path d="M30 135h82" stroke="var(--c1)" stroke-width="2"/><rect x="18" y="98" width="25" height="55" rx="12" fill="var(--c3)"/></symbol></svg>
+<div class="bar" id="bar" aria-hidden="true"><svg class="me"><use href="#chair"/></svg><svg class="you"><use href="#chair"/></svg></div>
 <main id="main"></main>
 <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
 <footer><button id="back" type="button">Назад</button><button id="next" type="button">Далее</button></footer>
@@ -88,7 +107,7 @@ const filled = k => !!(A[k] || "").trim();
 
 const S = {
   person: { h: "Анкета перед консультацией", p: "Займёт 5–8 минут. Сначала познакомимся.", ok: () => filled("first") && filled("last") && okContact(),
-    body: () => field("first","Имя","given-name") + field("last","Фамилия","family-name") + field("contact","Телефон или Telegram","off") + `<p>Например: +998 90 123-45-67 или @username. По этому контакту психолог свяжется с вами.</p>` },
+    body: () => `<div class="two">${field("first","Имя","given-name")}${field("last","Фамилия","family-name")}</div>` + field("contact","Телефон или Telegram","off") + `<p>Например: +998 90 123-45-67 или @username. По этому контакту психолог свяжется с вами.</p>` },
   consent: { h: "Подтвердите два пункта", p: "Без них анкету нельзя продолжить.", btn: "Начать", ok: () => A.age18 && A.consent,
     body: () => check("age18","Мне есть 18 лет") + check("consent","Разрешаю обработку моих данных") +
       `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p><details class="src"><summary>Источники тестов</summary>${Object.values(TESTS).map(t => `<p>${t.src}</p>`).join("")}</details>` },
@@ -116,17 +135,26 @@ const choice = (k, list) => list.map(v => opt(k, v, v)).join("");
 const check = (k, l) => `<button type="button" class="opt chk" data-check="${k}" aria-pressed="${A[k]}">${l}</button>`;
 const isOk = s => typeof s === "string" ? !!S[s].ok() : A[s.t][s.i] != null;
 
+// Кабинет: в конце анкеты загорается лампа
+const room = lit => `<svg class="room${lit ? " lit" : ""}" viewBox="0 0 360 186" aria-hidden="true">
+<path class="beam" d="M160 40L98 183H262L200 40Z"/><path d="M180 0v20" stroke="#17383a" stroke-width="3"/><path class="shade" d="M153 42q2-24 27-24t27 24Z"/>
+<path d="M337 142c-3-26-19-34-23-50 17 4 25 18 25 36 1-24 5-39 17-49 3 24-9 36-13 63Z" fill="#5f9a86"/><path d="M326 142h26l-4 41h-18Z" fill="#c98b4a"/>
+<svg class="me" x="32" y="60" width="101" height="123"><use href="#chair"/></svg><g transform="translate(328 0) scale(-1 1)"><svg class="you" x="0" y="60" width="101" height="123"><use href="#chair"/></svg></g>
+<path d="M180 146v36M166 182h28" stroke="#17383a" stroke-width="4"/><rect x="150" y="141" width="60" height="6" rx="3" fill="#17383a"/><path d="M168 126h17v10q0 5-5 5h-7q-5 0-5-5Z" fill="#fff"/><path d="M185 129h3q4 0 4 4t-4 4h-3" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M2 184.5h356" stroke="#17383a" stroke-width="3"/></svg>`;
+function progress(p, hide) { $("#bar").style.setProperty("--p", p); $("#bar").hidden = hide; }
+
 function sync() {
   next.disabled = !isOk(steps()[cur]);
   if ($("#medsBox")) $("#medsBox").hidden = A.meds !== "Да";
 }
 function render() {
   const list = steps(), s = list[cur];
-  lock = false;
-  $("#bar").style.width = Math.round(cur / list.length * 100) + "%";
+  lock = false; main.className = s === "intro" ? "mid" : "";
+  progress(cur / (list.length - 1), s === "person" || s === "intro");
   if (typeof s === "string") {
     const d = S[s];
-    main.innerHTML = `<h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}`;
+    main.innerHTML = `${s === "person" || s === "intro" ? room() : ""}<h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}`;
     next.textContent = d.btn || "Далее";
   } else {
     const T = TESTS[s.t];
@@ -163,10 +191,10 @@ async function send() {
   }
 }
 function done() {
-  state = "done"; $("#bar").style.width = "100%"; back.hidden = next.hidden = true;
-  main.innerHTML = CONFIG.ENDPOINT
+  state = "done"; main.className = "mid"; progress(1, true); back.hidden = next.hidden = true;
+  main.innerHTML = room(true) + (CONFIG.ENDPOINT
     ? `<h1 tabindex="-1">Спасибо, анкета отправлена</h1><p>Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.</p><p>Страницу можно закрыть.</p>`
-    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`;
+    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`);
   scrollTo(0, 0); $("h1").focus({ preventScroll: true });
 }
 main.addEventListener("input", e => { if (e.target.dataset.k) { A[e.target.dataset.k] = e.target.value; sync(); } });
