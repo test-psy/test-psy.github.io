@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1f2540">
+<title>Анкета перед консультацией</title>
+<style>
+:root{--bg:#1f2540;--ink:#f1f0f7;--mut:#b4b9d3;--line:#4a5380;--card:#293052;--sel:#454c78;--ac:#f2c879;--on:#2a2410;--h:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark}
+body{font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+.bar{height:4px;border-radius:4px;background:var(--line);margin-bottom:24px;flex:none}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--ac);transition:width .25s}
+main{flex:1}
+h1{font:500 27px/1.25 var(--h);margin-bottom:12px;text-wrap:balance;outline:0}
+p{color:var(--mut);margin-bottom:16px;font-size:16px}
+label{display:block;font-weight:500;margin-bottom:16px}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:13px 17px}
+textarea{min-height:130px;resize:vertical}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 18px;margin-bottom:9px;font:inherit;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:24px;cursor:pointer}
+.opt[aria-pressed=true]{background:var(--sel);border-color:var(--ac)}
+.chk::before{content:"";flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mut);font:600 16px/22px system-ui;text-align:center}
+.chk[aria-pressed=true]::before{content:"✓";background:var(--ac);border-color:var(--ac);color:var(--on)}
+.sc{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:8px}
+.sc .opt{min-height:50px;padding:0;margin:0;justify-content:center;border-radius:12px}
+.ends{display:flex;justify-content:space-between}
+.err{color:#ffc2b8}
+footer{display:flex;gap:10px;margin-top:22px}
+footer button{min-height:56px;border-radius:28px;font:500 17px system-ui,"Segoe UI",sans-serif;cursor:pointer;border:0}
+#back{background:none;color:var(--ink);border:1px solid var(--line);padding:0 22px}
+#next{flex:1;background:var(--ac);color:var(--on)}
+#next:disabled{opacity:.4;cursor:not-allowed}
+.src{font-size:13px;margin-top:22px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1:focus-visible{outline:0}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+<footer><button id="back" type="button">Назад</button><button id="next" type="button">Далее</button></footer>
+<noscript>Для анкеты нужен включённый JavaScript.</noscript>
+
+<script>
+/* ===== НАСТРОЙКИ ===== */
+const CONFIG = {
+  // Адрес скрипта таблицы (…/exec). Пока пусто, анкета работает в тестовом режиме и ничего не отправляет.
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbw1p4potDMimv7vq8NeUlXZiIg9H8BjeUllDLgZVmaxNSalchBN4ZU6VMx2hb8eazcnrw/exec",
+  // Лицензия WHO-5 некоммерческая. Если для платной практики она не подходит, поставьте false.
+  USE_WHO5: true
+};
+
+/* ===== ТЕСТЫ (тексты и ключи: см. ИСТОЧНИКИ.md) ===== */
+const TESTS = {
+  who5: { hint: "За последние две недели", src: "WHO-5. © ВОЗ, 2024. Лицензия CC BY-NC-SA 3.0 IGO. Перевод выполнен не ВОЗ, она не отвечает за его содержание и точность. Обязательным и подлинным является английский текст.",
+    opts: [["Все время",5],["Большую часть времени",4],["Более половины времени",3],["Менее половины времени",2],["Некоторое время",1],["Никогда",0]],
+    items: ["Я чувствую себя бодрой(-ым) и в хорошем настроении","Я чувствую себя спокойной(-ым) и раскованной(-ым)","Я чувствую себя активной(-ым) и энергичной(-ым)","Я просыпаюсь и чувствую себя свежей(-им) и отдохнувшей(-им)","Каждый день со мной происходят вещи, представляющие для меня интерес"] },
+  gad7: { hint: "За последние 2 недели как часто вас беспокоила эта проблема?", src: "GAD-7. Р. Л. Шпитцер, Дж. Б. Вильямс, К. Кренке и коллеги.",
+    opts: [["Ни разу",0],["Несколько дней",1],["Более половины всех дней",2],["Почти каждый день",3]],
+    items: ["Вы нервничали, тревожились или были очень напряжены","Вы были неспособны успокоить или контролировать свои волнения","Вы слишком сильно волновались по различным поводам","Вам было трудно расслабиться","Вы были настолько взбудоражены, что Вам было тяжело сидеть спокойно","Вы легко сердились или раздражались","Вы испытывали страх, словно должно произойти нечто ужасное"] },
+  rses: { hint: "Насколько вы согласны с этим утверждением о себе?", src: "Шкала самооценки М. Розенберга, русская версия А. А. Золотаревой (2020).",
+    opts: [["Полностью не согласен",0],["Не согласен",1],["Согласен",2],["Полностью согласен",3]],
+    items: ["В целом я доволен собой","Временами мне кажется, что я не совсем хорош","Думаю, у меня есть ряд достоинств","Многие вещи я способен делать не хуже большинства других людей","Мне кажется, что мне нечем гордиться","Иногда я чувствую себя бесполезным","Я считаю себя достойным и равным другим человеком","Мне бы хотелось больше уважать себя","По большому счету я считаю себя неудачником","Я хорошо отношусь к себе"] },
+  dass21: { hint: "Насколько это относилось к вам за прошлую неделю?", src: "DASS. S. H. Lovibond, P. F. Lovibond (1995), русский перевод группы И. М. Фаттахова (2025).",
+    opts: [["Вообще не относилось ко мне",0],["Относилось в какой-то степени или некоторое время",1],["Относилось в значительной степени или большую часть времени",2],["Относилось в крайней степени или практически все время",3]],
+    items: ["Мне было трудно успокоиться","У меня возникало ощущение сухости во рту","Мне казалось, что я совсем не могу испытать положительных эмоций","Мне было тяжело дышать (напр., возникало учащенное дыхание, одышка в отсутствие физических нагрузок)","Мне было сложно заставить себя сделать что-либо","Я был склонен слишком бурно на все реагировать","Я ощущал дрожь (напр., в руках)","Я чувствовал, что трачу много душевных сил","Я опасался ситуаций, в которых я мог запаниковать и оказаться в глупом положении","Я чувствовал, что мне нечего ждать от жизни","Я замечал, что начинал сильно нервничать","Мне было трудно расслабиться","Я чувствовал себя разбитым и унылым","Меня раздражало все, что отвлекало меня от дел","Я чувствовал, что был близок к панике","Я был не в состоянии чем-то увлечься","Я чувствовал, что не представляю ценности как личность","Я чувствовал себя достаточно ранимым","Я ощущал сердцебиение в отсутствие физических нагрузок (напр., возникало учащенное сердцебиение, замирание сердца)","Я испытывал страх без какой-либо веской причины","Я чувствовал, что моя жизнь не имеет смысла"] }
+};
+const TOPICS = {"Тревога":"gad7","Самооценка, самокритика":"rses","Стресс, выгорание":"dass21","Подавленность":"dass21","Отношения":"dass21","Утрата":"dass21","Другое":"dass21"};
+
+/* ===== ЛОГИКА ===== */
+const $ = s => document.querySelector(s), main = $("#main"), next = $("#next"), back = $("#back");
+const A = { id: crypto.randomUUID(), age18: false, consent: false, who5: [], gad7: [], rses: [], dass21: [] };
+let cur = 0, state = "form", lock = false;
+const filled = k => !!(A[k] || "").trim();
+
+const S = {
+  person: { h: "Анкета перед консультацией", p: "Займёт 5–8 минут. Сначала познакомимся.", ok: () => filled("first") && filled("last") && filled("contact"),
+    body: () => field("first","Имя","given-name") + field("last","Фамилия","family-name") + field("contact","Телефон или Telegram","off") },
+  consent: { h: "Подтвердите два пункта", p: "Без них анкету нельзя продолжить.", btn: "Начать", ok: () => A.age18 && A.consent,
+    body: () => check("age18","Мне есть 18 лет") + check("consent","Разрешаю обработку моих данных") +
+      `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p>` },
+  topic: { h: "С чем вы хотите прийти?", p: "Выберите самое важное сейчас.", ok: () => A.topic, body: () => choice("topic", Object.keys(TOPICS)) },
+  story: { h: "Расскажите своими словами", p: "Можно коротко, как получится.", ok: () => filled("story"), body: () => area("story","Что вас беспокоит?") },
+  since: { h: "Как давно это беспокоит?", ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"]) },
+  severity: { h: "Насколько это мешает жить?", ok: () => A.severity != null,
+    body: () => `<div class="sc">${[...Array(11).keys()].map(n => opt("severity", n, n)).join("")}</div><p class="ends"><span>0 – не мешает</span><span>10 – очень сильно</span></p>` },
+  past: { h: "Обращались ли вы раньше к психологу или психотерапевту?", ok: () => A.past, body: () => choice("past",["Нет","Да, раньше","Да, сейчас тоже хожу"]) },
+  meds: { h: "Принимаете ли вы сейчас препараты для психического состояния или сна?", ok: () => A.meds,
+    body: () => choice("meds",["Нет","Да","Не хочу отвечать"]) + `<div id="medsBox">${field("medsText","Какие, если хотите указать","off")}</div>` },
+  goal: { h: "Какого результата вы хотите?", p: "Что должно измениться, чтобы вы поняли: консультации помогли? Можно пропустить.", ok: () => true, body: () => area("goal","Мой результат") },
+  safety: { h: "Бывают ли у вас сейчас мысли о том, чтобы причинить себе вред или уйти из жизни?", btn: "Отправить", ok: () => A.safety,
+    body: () => choice("safety",["Нет","Да, иногда","Да, часто","Не хочу отвечать"]) }
+};
+function steps() {
+  const q = t => TESTS[t].items.map((_, i) => ({ t, i }));
+  return ["person","consent","topic","story","since","severity", ...(CONFIG.USE_WHO5 ? q("who5") : []), ...(A.topic ? q(TOPICS[A.topic]) : []), "past","meds","goal","safety"];
+}
+const field = (k, l, ac) => `<label>${l}<input data-k="${k}" maxlength="150" autocomplete="${ac}"></label>`;
+const area = (k, l) => `<label>${l}<textarea data-k="${k}" maxlength="3000"></textarea></label>`;
+const opt = (k, v, l) => `<button type="button" class="opt" data-pick="${k}" data-v="${v}" aria-pressed="${String(A[k]) === String(v)}">${l}</button>`;
+const choice = (k, list) => list.map(v => opt(k, v, v)).join("");
+const check = (k, l) => `<button type="button" class="opt chk" data-check="${k}" aria-pressed="${A[k]}">${l}</button>`;
+const isOk = s => typeof s === "string" ? !!S[s].ok() : A[s.t][s.i] != null;
+
+function sync() {
+  next.disabled = !isOk(steps()[cur]);
+  if ($("#medsBox")) $("#medsBox").hidden = A.meds !== "Да";
+}
+function render() {
+  const list = steps(), s = list[cur];
+  lock = false;
+  $("#bar").style.width = Math.round(cur / list.length * 100) + "%";
+  if (typeof s === "string") {
+    const d = S[s];
+    main.innerHTML = `<h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}`;
+    next.textContent = d.btn || "Далее";
+  } else {
+    const T = TESTS[s.t];
+    main.innerHTML = `<p>${T.hint}<br>Вопрос ${s.i + 1} из ${T.items.length}</p><h1 tabindex="-1">${T.items[s.i]}</h1>` +
+      T.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("") + `<p class="src">${T.src}</p>`;
+    next.textContent = "Далее";
+  }
+  main.querySelectorAll("[data-k]").forEach(e => e.value = A[e.dataset.k] || "");
+  back.hidden = cur === 0; next.hidden = false;
+  sync(); scrollTo(0, 0); $("h1").focus({ preventScroll: true });
+}
+function go(i) { cur = i; history.pushState({ i }, ""); render(); }
+function advance() {
+  if (!isOk(steps()[cur])) return;
+  cur === steps().length - 1 ? send() : go(cur + 1);
+}
+async function send() {
+  state = "sending"; next.disabled = back.disabled = true; next.textContent = "Отправляем…";
+  main.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  $("#err")?.remove();
+  const test = TOPICS[A.topic], data = { ...A, website: $("#website").value };
+  for (const t of ["gad7","rses","dass21"]) if (t !== test) data[t] = [];
+  if (!CONFIG.USE_WHO5) data.who5 = [];
+  if (A.meds !== "Да") data.medsText = "";
+  try {
+    if (CONFIG.ENDPOINT) {
+      const r = await fetch(CONFIG.ENDPOINT, { method: "POST", body: JSON.stringify(data), signal: AbortSignal.timeout(30000) });
+      if (!(await r.json()).ok) throw 0;
+    }
+    done();
+  } catch {
+    state = "form"; back.disabled = false; render();
+    main.insertAdjacentHTML("beforeend", `<p id="err" class="err" role="alert">Не удалось отправить ответы. Они остались на этой странице. Проверьте интернет и попробуйте ещё раз.</p>`);
+    next.textContent = "Отправить ещё раз";
+  }
+}
+function done() {
+  state = "done"; $("#bar").style.width = "100%"; back.hidden = next.hidden = true;
+  main.innerHTML = CONFIG.ENDPOINT
+    ? `<h1 tabindex="-1">Спасибо, анкета отправлена</h1><p>Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.</p><p>Страницу можно закрыть.</p>`
+    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`;
+  scrollTo(0, 0); $("h1").focus({ preventScroll: true });
+}
+main.addEventListener("input", e => { if (e.target.dataset.k) { A[e.target.dataset.k] = e.target.value; sync(); } });
+main.addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || lock || state !== "form") return;
+  const press = () => main.querySelectorAll(".opt").forEach(n => n.setAttribute("aria-pressed", n === b));
+  if (b.dataset.check) { const k = b.dataset.check; A[k] = !A[k]; b.setAttribute("aria-pressed", A[k]); }
+  else if (b.dataset.pick) { A[b.dataset.pick] = b.dataset.pick === "severity" ? +b.dataset.v : b.dataset.v; press(); }
+  else { const s = steps()[cur]; A[s.t][s.i] = +b.dataset.ans; press(); lock = true; setTimeout(advance, 220); }
+  sync();
+});
+next.onclick = () => { if (!lock && state === "form") advance(); };
+back.onclick = () => { if (!lock && state === "form") history.back(); };
+addEventListener("popstate", e => {
+  if (state !== "form") { if (state === "sending") history.pushState({ i: cur }, ""); return; }
+  const list = steps(), bad = list.findIndex(s => !isOk(s));
+  cur = Math.min(e.state?.i ?? 0, list.length - 1, bad < 0 ? Infinity : bad); render();
+});
+addEventListener("beforeunload", e => { if (state !== "done" && filled("first")) e.preventDefault(); });
+history.replaceState({ i: 0 }, "");
+render();
+</script>
+</body>
+</html>
