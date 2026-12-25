@@ -33,7 +33,9 @@ footer button{min-height:56px;border-radius:28px;font:500 17px system-ui,"Segoe 
 #back{background:none;color:var(--ink);border:1px solid var(--line);padding:0 22px}
 #next{flex:1;background:var(--ac);color:var(--on)}
 #next:disabled{opacity:.4;cursor:not-allowed}
-.src{font-size:13px;margin-top:22px}
+.src{color:var(--mut);font-size:13px}
+.src summary{cursor:pointer;padding:8px 0}
+.src p{font-size:13px;margin-bottom:8px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 h1:focus-visible{outline:0}
 .hp{position:absolute;left:-9999px}
@@ -87,7 +89,7 @@ const S = {
     body: () => field("first","Имя","given-name") + field("last","Фамилия","family-name") + field("contact","Телефон или Telegram","off") + `<p>Например: +998 90 123-45-67 или @username. По этому контакту психолог свяжется с вами.</p>` },
   consent: { h: "Подтвердите два пункта", p: "Без них анкету нельзя продолжить.", btn: "Начать", ok: () => A.age18 && A.consent,
     body: () => check("age18","Мне есть 18 лет") + check("consent","Разрешаю обработку моих данных") +
-      `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p>` },
+      `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p><details class="src"><summary>Источники тестов</summary>${Object.values(TESTS).map(t => `<p>${t.src}</p>`).join("")}</details>` },
   topic: { h: "С чем вы хотите прийти?", p: "Выберите самое важное сейчас.", ok: () => A.topic, body: () => choice("topic", Object.keys(TOPICS)) },
   story: { h: "Расскажите своими словами", p: "Можно коротко, как получится.", ok: () => filled("story"), body: () => area("story","Что вас беспокоит?") },
   since: { h: "Как давно это беспокоит?", ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"]) },
@@ -126,7 +128,7 @@ function render() {
   } else {
     const T = TESTS[s.t];
     main.innerHTML = `<p>${T.hint}<br>Вопрос ${s.i + 1} из ${T.items.length}</p><h1 tabindex="-1">${T.items[s.i]}</h1>` +
-      T.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("") + `<p class="src">${T.src}</p>`;
+      T.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("");
     next.textContent = "Далее";
   }
   main.querySelectorAll("[data-k]").forEach(e => e.value = A[e.dataset.k] || "");
