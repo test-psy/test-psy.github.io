@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dbe7e4">
@@ -16,11 +16,19 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>Анкета перед консультацией</title>
+<link rel="preload" href="fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#dbe7e4;--ink:#17383a;--mut:#3d5a5a;--line:#8fadA8;--card:#fff;--ac:#8a4f63;--h:system-ui,"Segoe UI",Roboto,sans-serif}
+/* Шрифты лежат на самом сайте, лицензия SIL OFL */
+@font-face{font-family:"Golos Text";font-weight:400 700;font-display:swap;src:url(fonts/golos-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400 700;font-display:swap;src:url(fonts/golos-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lora";font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Lora";font-weight:600;font-display:swap;src:url(fonts/lora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html{scroll-padding-bottom:110px}
+:root{--bg:#dbe7e4;--ink:#17383a;--mut:#3d5a5a;--line:#8fadA8;--card:#fff;--ac:#8a4f63;--hh:Lora,Georgia,serif;--h:"Golos Text",system-ui,"Segoe UI",Roboto,sans-serif;--t:clamp(16px,15px + .5vw,18px);--pad:clamp(16px,5vw,24px)}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color-scheme:light}
-body{position:relative;font:17px/1.45 var(--h);color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+body{position:relative;font:var(--t)/1.5 var(--h);color:var(--ink);max-width:560px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
 /* Ход анкеты: кресло клиента едет по полу к креслу психолога */
 .bar{position:relative;height:46px;border-bottom:3px solid var(--ink);margin-bottom:22px;flex:none}
 .bar svg{position:absolute;bottom:0;width:34px;height:42px}
@@ -35,17 +43,18 @@ body{position:relative;font:17px/1.45 var(--h);color:var(--ink);max-width:520px;
 main{flex:1}
 main.mid{display:flex;flex-direction:column;justify-content:center}
 .mid .room{margin-bottom:28px;max-height:none}
-h1{font:650 26px/1.22 var(--h);letter-spacing:-.01em;margin-bottom:12px;text-wrap:pretty;outline:0}
-p{color:var(--mut);margin-bottom:16px;font-size:16px}
-label{display:block;font-weight:600;font-size:16px;margin-bottom:14px}
-h2{font:600 19px/1.3 var(--h);margin:14px 0 10px}
-#lang{position:absolute;top:14px;right:20px;display:flex;background:#c8d8d4;border-radius:10px;padding:3px;z-index:1}
+h1{font:600 clamp(23px,17px + 2.4vw,31px)/1.25 var(--hh);letter-spacing:-.015em;overflow-wrap:break-word;margin-bottom:12px;text-wrap:pretty;outline:0}
+p{color:var(--mut);margin-bottom:16px;font-size:calc(var(--t) - 1px)}
+label{display:block;font-weight:600;font-size:calc(var(--t) - 1px);margin-bottom:14px}
+h1.long{font-size:clamp(19px,15px + 1.4vw,24px);line-height:1.32}
+h2{font:600 19px/1.3 var(--hh);margin:14px 0 10px}
+#lang{position:absolute;top:14px;right:var(--pad);display:flex;background:#c8d8d4;border-radius:10px;padding:3px;z-index:1}
 #lang button{font:600 14px var(--h);min-width:46px;min-height:38px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 #lang [aria-pressed=true]{background:var(--card)}
 .two.age{grid-template-columns:5.6em 1fr}
 .two .opt{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:max(16px,var(--t));font-weight:400;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 textarea{min-height:150px;resize:vertical}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;margin-bottom:9px;font:inherit;text-align:left;color:inherit;background:var(--card);border:1.5px solid transparent;border-radius:10px;cursor:pointer}
 @media(hover:hover){.opt:hover{border-color:var(--ink)}}
@@ -58,8 +67,9 @@ textarea{min-height:150px;resize:vertical}
 .sc .opt[aria-pressed=true]::after{content:none}
 .ends{display:flex;justify-content:space-between}
 .err{color:#96261d;font-weight:600}
-footer{display:flex;gap:10px;margin-top:20px}
-footer button{min-height:56px;border-radius:10px;font:600 17px var(--h);cursor:pointer;border:0}
+/* Кнопки всегда на виду, даже если экран низкий */
+footer{display:flex;gap:10px;position:sticky;bottom:0;margin-top:4px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+footer button{min-height:56px;border-radius:10px;font:600 var(--t) var(--h);cursor:pointer;border:0}
 #back{background:none;color:var(--ink);padding:0 20px}
 #next{flex:1;background:var(--ac);color:#fff}
 #next:disabled{background:#b9cbc7;color:#4a6664;cursor:not-allowed}
@@ -71,7 +81,22 @@ h1:focus-visible{outline:0}
 .hp{position:absolute;left:-9999px}
 [hidden]{display:none!important}
 @media(max-height:700px){.room{max-height:17vh}}
-@media(min-width:700px){body{padding-top:7vh}main{flex:none}.room{max-height:none}}
+@media(min-width:700px) and (min-height:481px){body{padding-top:9vh}main{flex:none}.room{max-height:none}.bar{margin-bottom:34px}footer{margin-top:16px}}
+/* Компьютер и телефон боком: рисунок слева, текст справа */
+@media(min-width:1000px),(min-width:600px) and (max-height:480px){
+.pic{max-width:1080px}
+.pic main,.pic main.mid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.pic .room{max-height:none;margin:0}
+.pic footer{margin-left:calc(50% + clamp(14px,3vw,40px))}
+}
+@media(min-width:1000px) and (min-height:481px){.pic{justify-content:center;padding-top:0}.pic footer{padding-bottom:0}}
+@media(min-width:600px) and (max-height:480px){
+body{max-width:880px;padding-top:12px}.bar{height:38px;margin-bottom:14px}.bar svg{width:28px;height:34px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opts .opt{margin:0}
+h1{font-size:23px}h1.long{font-size:19px}
+.pic #lang{right:auto;left:var(--pad)}
+footer{padding:10px 0 calc(10px + env(safe-area-inset-bottom))}footer button{min-height:48px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -145,7 +170,7 @@ const T = t => L === "uz" ? { ...TESTS[t], ...UZ[t], opts: TESTS[t].opts.map(([,
 // В ответах и таблице всегда русские значения, переводятся только подписи
 const screens = () => ({
   person: { h: tr("Анкета перед консультацией","Konsultatsiyadan oldingi so‘rovnoma"), p: tr("Займёт 5–8 минут. Сначала познакомимся.","5–8 daqiqa vaqt oladi. Avval tanishib olaylik."), ok: () => filled("first") && filled("last") && okAge() && okContact(),
-    body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yoshingiz"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
+    body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yoshingiz"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
   consent: { h: tr("Подтвердите два пункта","Ikki bandni tasdiqlang"), p: tr("Без них анкету нельзя продолжить.","Ularsiz so‘rovnomani davom ettirib bo‘lmaydi."), btn: tr("Начать","Boshlash"), ok: () => A.age18 && A.consent,
     body: () => check("age18",tr("Мне есть 18 лет","Men 18 yoshga to‘lganman")) + check("consent",tr("Разрешаю обработку моих данных","Ma’lumotlarim qayta ishlanishiga roziman")) +
       `<p>${tr("Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.","Ismingiz, aloqa ma’lumotingiz va javoblaringiz, jumladan o‘zingizni qanday his qilayotganingiz haqidagi javoblar, psixologingizning yopiq Google jadvaliga tushadi. Ular faqat uchrashuvga tayyorgarlik ko‘rish uchun kerak. Istalgan paytda psixologdan ularni o‘chirishni so‘rashingiz mumkin.")}</p><p>${tr("До отправки черновик хранится только на этом устройстве, после отправки стирается.","Yuborilguncha qoralama faqat shu qurilmada saqlanadi, yuborilgandan keyin o‘chiriladi.")}</p><p>${tr("Анкета не ставит диагноз: результаты вы обсудите вместе.","So‘rovnoma tashxis qo‘ymaydi: natijalarni psixolog bilan birga muhokama qilasiz.")}</p><details class="src"><summary>${tr("Источники тестов","Testlar manbalari")}</summary>${Object.keys(TESTS).map(t => `<p>${T(t).src}</p>`).join("")}</details>` },
@@ -194,15 +219,16 @@ function render() {
   const list = steps(), s = list[cur];
   langBar(s === "person"); back.textContent = tr("Назад","Orqaga");
   lock = false; main.className = s === "intro" ? "mid" : "";
+  document.body.className = s === "person" || s === "intro" ? "pic" : "";
   progress(cur / (list.length - 1), s === "person" || s === "intro");
   if (typeof s === "string") {
     const d = S[s];
-    main.innerHTML = `${s === "person" || s === "intro" ? room() : ""}<h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}`;
+    main.innerHTML = `${s === "person" || s === "intro" ? room() : ""}<div><h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}</div>`;
     next.textContent = d.btn || tr("Далее","Davom etish");
   } else {
     const Q = T(s.t);
-    main.innerHTML = `<p>${Q.hint}<br>${tr(`Вопрос ${s.i + 1} из ${Q.items.length}`,`${Q.items.length} ta savoldan ${s.i + 1}-savol`)}</p><h1 tabindex="-1">${Q.items[s.i]}</h1>` +
-      Q.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("");
+    main.innerHTML = `<p>${Q.hint}<br>${tr(`Вопрос ${s.i + 1} из ${Q.items.length}`,`${Q.items.length} ta savoldan ${s.i + 1}-savol`)}</p><h1 tabindex="-1"${Q.items[s.i].length > 75 ? ' class="long"' : ""}>${Q.items[s.i]}</h1><div class="opts">` +
+      Q.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("") + "</div>";
     next.textContent = tr("Далее","Davom etish");
   }
   main.querySelectorAll("[data-k]").forEach(e => e.value = A[e.dataset.k] || "");
@@ -235,9 +261,10 @@ async function send() {
 }
 function done() {
   state = "done"; drop(); main.className = "mid"; progress(1, true); back.hidden = next.hidden = true;
-  main.innerHTML = room(true) + (CONFIG.ENDPOINT
+  document.body.className = "pic";
+  main.innerHTML = room(true) + "<div>" + (CONFIG.ENDPOINT
     ? `<h1 tabindex="-1">${tr("Спасибо, анкета отправлена","Rahmat, so‘rovnoma yuborildi")}</h1><p>${tr("Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.","Psixolog javoblaringizni o‘qib chiqadi va siz ko‘rsatgan aloqa orqali bog‘lanadi.")}</p><p>${tr("Страницу можно закрыть.","Sahifani yopishingiz mumkin.")}</p>`
-    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`);
+    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`) + "</div>";
   scrollTo(0, 0); $("h1").focus({ preventScroll: true });
 }
 main.addEventListener("input", e => { if (e.target.dataset.k) { A[e.target.dataset.k] = e.target.value; sync(); } });
@@ -280,8 +307,8 @@ function readDraft() {
   drop(); return null;
 }
 function ask() {
-  langBar(true); progress(0, true); main.className = "mid"; next.disabled = false;
-  main.innerHTML = room() + `<h1 tabindex="-1">${tr("Продолжить анкету?","So‘rovnomani davom ettirasizmi?")}</h1><p>${tr("На этом устройстве есть незаконченная анкета. Можно продолжить с того же места.","Bu qurilmada tugallanmagan so‘rovnoma bor. To‘xtagan joyingizdan davom ettirishingiz mumkin.")}</p>`;
+  langBar(true); progress(0, true); main.className = "mid"; document.body.className = "pic"; next.disabled = false;
+  main.innerHTML = room() + `<div><h1 tabindex="-1">${tr("Продолжить анкету?","So‘rovnomani davom ettirasizmi?")}</h1><p>${tr("На этом устройстве есть незаконченная анкета. Можно продолжить с того же места.","Bu qurilmada tugallanmagan so‘rovnoma bor. To‘xtagan joyingizdan davom ettirishingiz mumkin.")}</p></div>`;
   back.textContent = tr("Начать заново","Boshidan boshlash"); next.textContent = tr("Продолжить","Davom ettirish");
 }
 function resume() {
