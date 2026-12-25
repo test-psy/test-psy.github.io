@@ -6,12 +6,21 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dbe7e4">
+<meta name="description" content="Займёт 5–8 минут.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Анкета перед консультацией">
+<meta property="og:description" content="Займёт 5–8 минут.">
+<meta property="og:url" content="https://test-psy.github.io/">
+<meta property="og:image" content="https://test-psy.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Анкета перед консультацией</title>
 <style>
 :root{--bg:#dbe7e4;--ink:#17383a;--mut:#3d5a5a;--line:#8fadA8;--card:#fff;--ac:#8a4f63;--h:system-ui,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color-scheme:light}
-body{font:17px/1.45 var(--h);color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+body{position:relative;font:17px/1.45 var(--h);color:var(--ink);max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
 /* Ход анкеты: кресло клиента едет по полу к креслу психолога */
 .bar{position:relative;height:46px;border-bottom:3px solid var(--ink);margin-bottom:22px;flex:none}
 .bar svg{position:absolute;bottom:0;width:34px;height:42px}
@@ -29,6 +38,12 @@ main.mid{display:flex;flex-direction:column;justify-content:center}
 h1{font:650 26px/1.22 var(--h);letter-spacing:-.01em;margin-bottom:12px;text-wrap:pretty;outline:0}
 p{color:var(--mut);margin-bottom:16px;font-size:16px}
 label{display:block;font-weight:600;font-size:16px;margin-bottom:14px}
+h2{font:600 19px/1.3 var(--h);margin:14px 0 10px}
+#lang{position:absolute;top:14px;right:20px;display:flex;background:#c8d8d4;border-radius:10px;padding:3px;z-index:1}
+#lang button{font:600 14px var(--h);min-width:46px;min-height:38px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+#lang [aria-pressed=true]{background:var(--card)}
+.two.age{grid-template-columns:5.6em 1fr}
+.two .opt{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 textarea{min-height:150px;resize:vertical}
@@ -63,6 +78,7 @@ h1:focus-visible{outline:0}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="16 52 102 124">
 <path d="M37 152v24M100 152v24" stroke="#17383a" stroke-width="5"/><path d="M30 80q0-26 24-26h24q17 0 19 22l6 52H34Z" fill="var(--c1)"/><rect x="28" y="116" width="86" height="37" rx="13" fill="var(--c2)"/><path d="M30 135h82" stroke="var(--c1)" stroke-width="2"/><rect x="18" y="98" width="25" height="55" rx="12" fill="var(--c3)"/></symbol></svg>
+<div id="lang" role="group" aria-label="Язык / Til"><button type="button" data-lang="ru" lang="ru">Рус</button><button type="button" data-lang="uz" lang="uz">O‘zb</button></div>
 <div class="bar" id="bar" aria-hidden="true"><svg class="me"><use href="#chair"/></svg><svg class="you"><use href="#chair"/></svg></div>
 <main id="main"></main>
 <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
@@ -75,7 +91,9 @@ const CONFIG = {
   // Адрес скрипта таблицы (…/exec). Пока пусто, анкета работает в тестовом режиме и ничего не отправляет.
   ENDPOINT: "https://script.google.com/macros/s/AKfycbw1p4potDMimv7vq8NeUlXZiIg9H8BjeUllDLgZVmaxNSalchBN4ZU6VMx2hb8eazcnrw/exec",
   // Лицензия WHO-5 некоммерческая. Если для платной практики она не подходит, поставьте false.
-  USE_WHO5: true
+  USE_WHO5: true,
+  // Узбекская версия. Включить (true) после проверки перевода носителем языка
+  USE_UZBEK: false
 };
 
 /* ===== ТЕСТЫ (тексты и ключи: см. ИСТОЧНИКИ.md) ===== */
@@ -93,6 +111,21 @@ const TESTS = {
     opts: [["Совсем нет",0],["В течение нескольких дней",1],["Более, чем половину этого времени",2],["Почти каждый день",3]],
     items: ["Снижение интереса и удовольствия от привычных дел","Чувство подавленности или безнадежности","Проблемы со сном (неспособность заснуть, раннее пробуждение или слишком долгий сон)","Чувство усталости или недостатка энергии","Плохой аппетит или переедание","Плохое мнение о себе или чувство, что не смог оправдать ожиданий моей семьи","Проблемы с концентрацией внимания (например, при чтении газеты или просмотре телевизионной передачи)","Замедленность движений или речи, которая стала заметна другим людям, или, напротив, суетливость, когда движения и речь стали более быстрыми и беспокойными","Мысли о том, что мне бы хотелось умереть или причинить себе боль"] }
 };
+// Узбекский перевод наш, проверенных узбекских версий этих тестов не нашлось. Порядок и баллы те же, что выше
+const UZ = {
+  who5: { hint: "So‘nggi ikki hafta davomida", src: "WHO-5. © JSST, 2024. Litsenziya: CC BY-NC-SA 3.0 IGO. Bu tarjima JSST tomonidan tayyorlanmagan. JSST uning mazmuni va aniqligi uchun javobgar emas. Ingliz tilidagi asl nusxa majburiy va haqiqiy hisoblanadi.",
+    opts: ["Har doim","Ko‘pincha","Vaqtning yarmidan ko‘pida","Vaqtning yarmidan kamida","Ba’zan","Hech qachon"],
+    items: ["Kayfiyatim yaxshi bo‘ldi, o‘zimni quvnoq his qildim","O‘zimni xotirjam va erkin his qildim","O‘zimni faol va g‘ayratli his qildim","Uyg‘onganimda o‘zimni tetik va yaxshi dam olgan his qildim","Kundalik hayotim men uchun qiziqarli narsalarga boy bo‘ldi"] },
+  gad7: { hint: "So‘nggi 2 hafta davomida bu holat sizni qanchalik tez-tez bezovta qildi?", src: "GAD-7. R. L. Spitzer, J. B. Williams, K. Kroenke va hamkasblari. Norasmiy tarjima.",
+    opts: ["Umuman bo‘lmadi","Bir necha kun","Kunlarning yarmidan ko‘pida","Deyarli har kuni"],
+    items: ["Asabiylashish, xavotir yoki kuchli taranglik hissi","Xavotirni to‘xtata olmaslik yoki jilovlay olmaslik","Turli narsalar haqida haddan tashqari ko‘p xavotirlanish","Bo‘shashib, tinchlana olmaslik","Bir joyda tinch o‘tira olmaydigan darajada bezovta bo‘lish","Tez jahl chiqishi yoki tez asabiylashish","Qandaydir dahshatli narsa yuz beradigandek qo‘rqish"] },
+  rses: { hint: "O‘zingiz haqingizdagi bu fikrga qanchalik qo‘shilasiz?", src: "M. Rozenbergning o‘zini baholash shkalasi. Norasmiy tarjima.",
+    opts: ["Mutlaqo qo‘shilmayman","Qo‘shilmayman","Qo‘shilaman","To‘liq qo‘shilaman"],
+    items: ["Umuman olganda, o‘zimdan mamnunman","Ba’zan o‘zimni hech narsaga arzimaydigan odamdek his qilaman","Menda bir qator yaxshi fazilatlar bor, deb o‘ylayman","Ko‘p ishlarni boshqa odamlardan kam bo‘lmagan darajada uddalay olaman","Menda faxrlanadigan narsa ko‘p emas, deb o‘ylayman","Ba’zan o‘zimni keraksiz his qilaman","O‘zimni qadrli va boshqalar bilan teng inson deb bilaman","O‘zimni ko‘proq hurmat qilishni istardim","Umuman olganda, o‘zimni omadsiz odam deb hisoblayman","O‘zimga yaxshi munosabatdaman"] },
+  phq9: { hint: "So‘nggi 2 hafta davomida bu holat sizni qanchalik tez-tez bezovta qildi?", src: "PHQ-9. R. L. Spitzer, J. B. Williams, K. Kroenke va hamkasblari. Norasmiy tarjima.",
+    opts: ["Umuman bo‘lmadi","Bir necha kun","Kunlarning yarmidan ko‘pida","Deyarli har kuni"],
+    items: ["Odatdagi ishlarga qiziqish yoki ulardan zavqlanish kamaygani","Tushkunlik yoki umidsizlik hissi","Uyqu bilan bog‘liq muammolar (uxlab qololmaslik, erta uyg‘onib ketish yoki haddan tashqari ko‘p uxlash)","Charchoq yoki kuch-quvvat yetishmasligi","Ishtaha yo‘qligi yoki ortiqcha ovqat yeyish","O‘zingiz haqingizda yomon fikrda bo‘lish yoki oilangizning umidini oqlay olmagandek his qilish","Diqqatni jamlash qiyinligi (masalan, o‘qiyotganda yoki televizor ko‘rayotganda)","Harakat yoki nutqingiz boshqalar sezadigan darajada sekinlashgani yoki, aksincha, odatdagidan ancha bezovta va serharakat bo‘lib qolganingiz","O‘lib ketishni istash yoki o‘zingizga zarar yetkazish haqidagi o‘ylar"] }
+};
 const TOPICS = ["Тревога","Самооценка, самокритика","Стресс, выгорание","Подавленность","Отношения","Утрата","Другое"];
 // Всем одинаковая основа, при теме самооценки добавляется шкала Розенберга
 const testsFor = topic => [...(CONFIG.USE_WHO5 ? ["who5"] : []), "phq9", "gad7", ...(topic === "Самооценка, самокритика" ? ["rses"] : [])];
@@ -102,41 +135,48 @@ const $ = s => document.querySelector(s), main = $("#main"), next = $("#next"), 
 const A = { id: crypto.randomUUID(), age18: false, consent: false, who5: [], phq9: [], gad7: [], rses: [] };
 let cur = 0, state = "form", lock = false;
 // Номер (от 7 цифр) или имя в Telegram (от 4 латинских знаков): иначе с клиентом не связаться
+const okAge = () => /^\d{2,3}$/.test((A.age || "").trim()) && +A.age >= 18 && +A.age <= 110;
 const okContact = () => /(\d\D*){7}|[a-z]\w{3}/i.test(A.contact || "");
 const filled = k => !!(A[k] || "").trim();
 
-const S = {
-  person: { h: "Анкета перед консультацией", p: "Займёт 5–8 минут. Сначала познакомимся.", ok: () => filled("first") && filled("last") && okContact(),
-    body: () => `<div class="two">${field("first","Имя","given-name")}${field("last","Фамилия","family-name")}</div>` + field("contact","Телефон или Telegram","off") + `<p>Например: +998 90 123-45-67 или @username. По этому контакту психолог свяжется с вами.</p>` },
-  consent: { h: "Подтвердите два пункта", p: "Без них анкету нельзя продолжить.", btn: "Начать", ok: () => A.age18 && A.consent,
-    body: () => check("age18","Мне есть 18 лет") + check("consent","Разрешаю обработку моих данных") +
-      `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p><details class="src"><summary>Источники тестов</summary>${Object.values(TESTS).map(t => `<p>${t.src}</p>`).join("")}</details>` },
-  topic: { h: "С чем вы хотите прийти?", p: "Выберите самое важное сейчас.", ok: () => A.topic, body: () => choice("topic", TOPICS) },
-  story: { h: "Расскажите своими словами", p: "Можно коротко, как получится.", ok: () => filled("story"), body: () => area("story","Что вас беспокоит?") },
-  since: { h: "Как давно это беспокоит?", ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"]) },
-  severity: { h: "Насколько это мешает жить?", ok: () => A.severity != null,
-    body: () => `<div class="sc">${[...Array(11).keys()].map(n => opt("severity", n, n)).join("")}</div><p class="ends"><span>0 – не мешает</span><span>10 – очень сильно</span></p>` },
-  intro: { h: "Теперь о вашем состоянии", p: "Короткие вопросы о последних двух неделях. Некоторые могут быть непростыми. Отвечайте как есть, правильных ответов нет.", ok: () => true, body: () => "" },
-  past: { h: "Обращались ли вы раньше к психологу или психотерапевту?", ok: () => A.past, body: () => choice("past",["Нет","Да, раньше","Да, сейчас тоже хожу"]) },
-  meds: { h: "Принимаете ли вы сейчас препараты для психического состояния или сна?", ok: () => A.meds,
-    body: () => choice("meds",["Нет","Да","Не хочу отвечать"]) + `<div id="medsBox">${field("medsText","Какие, если хотите указать","off")}</div>` },
-  goal: { h: "Какого результата вы хотите?", p: "Что должно измениться, чтобы вы поняли: консультации помогли? Можно пропустить.", ok: () => true, body: () => area("goal","Мой результат") },
-  safety: { h: "Бывают ли у вас сейчас мысли о том, чтобы причинить себе вред или уйти из жизни?", btn: "Отправить", ok: () => A.safety,
-    body: () => choice("safety",["Нет","Да, иногда","Да, часто","Не хочу отвечать"]) }
-};
+let L = "ru", S;
+const tr = (ru, uz) => L === "uz" ? uz : ru;
+const T = t => L === "uz" ? { ...TESTS[t], ...UZ[t], opts: TESTS[t].opts.map(([, v], i) => [UZ[t].opts[i], v]) } : TESTS[t];
+// В ответах и таблице всегда русские значения, переводятся только подписи
+const screens = () => ({
+  person: { h: tr("Анкета перед консультацией","Konsultatsiyadan oldingi so‘rovnoma"), p: tr("Займёт 5–8 минут. Сначала познакомимся.","5–8 daqiqa vaqt oladi. Avval tanishib olaylik."), ok: () => filled("first") && filled("last") && okAge() && okContact(),
+    body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yosh"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
+  consent: { h: tr("Подтвердите два пункта","Ikki bandni tasdiqlang"), p: tr("Без них анкету нельзя продолжить.","Ularsiz so‘rovnomani davom ettirib bo‘lmaydi."), btn: tr("Начать","Boshlash"), ok: () => A.age18 && A.consent,
+    body: () => check("age18",tr("Мне есть 18 лет","Men 18 yoshga to‘lganman")) + check("consent",tr("Разрешаю обработку моих данных","Ma’lumotlarimni qayta ishlashga roziman")) +
+      `<p>${tr("Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.","Ismingiz, aloqa ma’lumotingiz va javoblaringiz, jumladan o‘zingizni qanday his qilayotganingiz haqidagi javoblar, psixologingizning yopiq Google jadvaliga tushadi. Ular faqat uchrashuvga tayyorgarlik ko‘rish uchun kerak. Istalgan paytda psixologdan ularni o‘chirishni so‘rashingiz mumkin.")}</p><p>${tr("До отправки черновик хранится только на этом устройстве, после отправки стирается.","Yuborilguncha qoralama faqat shu qurilmada saqlanadi, yuborilgandan keyin o‘chiriladi.")}</p><p>${tr("Анкета не ставит диагноз: результаты вы обсудите вместе.","So‘rovnoma tashxis qo‘ymaydi: natijalarni psixolog bilan birga muhokama qilasiz.")}</p><details class="src"><summary>${tr("Источники тестов","Testlar manbalari")}</summary>${Object.keys(TESTS).map(t => `<p>${T(t).src}</p>`).join("")}</details>` },
+  topic: { h: tr("С чем вы хотите прийти?","Qanday masala bilan kelmoqchisiz?"), p: tr("Выберите самое важное сейчас.","Hozir siz uchun eng muhimini tanlang."), ok: () => A.topic, body: () => choice("topic", TOPICS, ["Xavotir","O‘ziga baho berish, o‘zini tanqid qilish","Stress, hissiy toliqish","Tushkunlik","Munosabatlar","Judolik, yo‘qotish","Boshqa"]) },
+  story: { h: tr("Расскажите своими словами","O‘z so‘zlaringiz bilan aytib bering"), p: tr("Можно коротко, как получится.","Qisqacha yozsangiz ham bo‘ladi."), ok: () => filled("story"), body: () => area("story",tr("Что вас беспокоит?","Sizni nima bezovta qilyapti?")) },
+  since: { h: tr("Как давно это беспокоит?","Bu sizni qachondan beri bezovta qilyapti?"), ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"],["Bir oydan kam","Bir oydan yarim yilgacha","Yarim yildan bir yilgacha","Bir yildan ko‘p"]) },
+  severity: { h: tr("Насколько это мешает жить?","Bu hayotingizga qanchalik xalaqit beryapti?"), ok: () => A.severity != null,
+    body: () => `<div class="sc">${[...Array(11).keys()].map(n => opt("severity", n, n)).join("")}</div><p class="ends"><span>${tr("0 – не мешает","0 – xalaqit bermayapti")}</span><span>${tr("10 – очень сильно","10 – juda qattiq")}</span></p>` },
+  intro: { h: tr("Теперь о вашем состоянии","Endi ahvolingiz haqida"), p: tr("Короткие вопросы о последних двух неделях. Некоторые могут быть непростыми. Отвечайте как есть, правильных ответов нет.","So‘nggi ikki hafta haqida qisqa savollar. Ba’zilariga javob berish oson bo‘lmasligi mumkin. Boricha javob bering, to‘g‘ri yoki noto‘g‘ri javob yo‘q."), ok: () => true, body: () => "" },
+  past: { h: tr("Обращались ли вы раньше к психологу или психотерапевту?","Avval psixolog yoki psixoterapevtga murojaat qilganmisiz?"), ok: () => A.past, body: () => choice("past",["Нет","Да, раньше","Да, сейчас тоже хожу"],["Yo‘q","Ha, avval","Ha, hozir ham qatnayapman"]) },
+  meds: { h: tr("Принимаете ли вы сейчас препараты для психического состояния или сна?","Hozir ruhiy holat yoki uyqu uchun dori ichyapsizmi?"), ok: () => A.meds,
+    body: () => choice("meds",["Нет","Да","Не хочу отвечать"],["Yo‘q","Ha","Javob berishni xohlamayman"]) + `<div id="medsBox">${field("medsText",tr("Какие, если хотите указать","Qaysi dorilar (xohlasangiz yozing)"),"off")}</div>` },
+  goal: { h: tr("Какого результата вы хотите?","Qanday natijaga erishmoqchisiz?"), p: tr("Что должно измениться, чтобы вы поняли: консультации помогли? Можно пропустить.","Nima o‘zgarsa, konsultatsiyalar yordam berganini bilasiz? O‘tkazib yuborish mumkin."), ok: () => true, body: () => area("goal",tr("Мой результат","Men kutgan natija")) },
+  safety: { h: tr("Бывают ли у вас сейчас мысли о том, чтобы причинить себе вред или уйти из жизни?","Hozir o‘zingizga zarar yetkazish yoki hayotdan ketish haqida o‘ylaysizmi?"), ok: () => A.safety,
+    body: () => choice("safety",["Нет","Да, иногда","Да, часто","Не хочу отвечать"],["Yo‘q","Ha, ba’zan","Ha, tez-tez","Javob berishni xohlamayman"]) },
+  reach: { h: tr("Как с вами удобнее связаться?","Siz bilan qanday bog‘langan qulay?"), btn: tr("Отправить","Yuborish"), ok: () => A.how && A.when,
+    body: () => `<div class="two">${choice("how",["Звонок","Сообщение"],["Qo‘ng‘iroq","Xabar"])}</div><h2>${tr("Когда?","Qachon?")}</h2>${choice("when",["Утром","Днём","Вечером","В любое время"],["Ertalab","Kunduzi","Kechqurun","Istalgan vaqtda"])}` }
+});
 function steps() {
   const q = t => TESTS[t].items.map((_, i) => ({ t, i }));
-  return ["person","consent","topic","story","since","severity", "intro", ...testsFor(A.topic).flatMap(q), "past","meds","goal","safety"];
+  return ["person","consent","topic","story","since","severity", "intro", ...testsFor(A.topic).flatMap(q), "past","meds","goal","safety","reach"];
 }
-const field = (k, l, ac) => `<label>${l}<input data-k="${k}" maxlength="150" autocomplete="${ac}"></label>`;
+const field = (k, l, ac, more = 'maxlength="150"') => `<label>${l}<input data-k="${k}" ${more} autocomplete="${ac}"></label>`;
 const area = (k, l) => `<label>${l}<textarea data-k="${k}" maxlength="3000"></textarea></label>`;
 const opt = (k, v, l) => `<button type="button" class="opt" data-pick="${k}" data-v="${v}" aria-pressed="${String(A[k]) === String(v)}">${l}</button>`;
-const choice = (k, list) => list.map(v => opt(k, v, v)).join("");
+const choice = (k, list, uz) => list.map((v, i) => opt(k, v, tr(v, uz[i]))).join("");
 const check = (k, l) => `<button type="button" class="opt chk" data-check="${k}" aria-pressed="${A[k]}">${l}</button>`;
 const isOk = s => typeof s === "string" ? !!S[s].ok() : A[s.t][s.i] != null;
 
 // Кабинет: в конце анкеты загорается лампа
-const room = lit => `<svg class="room${lit ? " lit" : ""}" viewBox="0 0 360 186" aria-hidden="true">
+const room = lit => `<svg class="room${lit ? " lit" : ""}" viewBox="0 0 360 186" preserveAspectRatio="xMinYMid" aria-hidden="true">
 <path class="beam" d="M160 40L98 183H262L200 40Z"/><path d="M180 0v20" stroke="#17383a" stroke-width="3"/><path class="shade" d="M153 42q2-24 27-24t27 24Z"/>
 <path d="M337 142c-3-26-19-34-23-50 17 4 25 18 25 36 1-24 5-39 17-49 3 24-9 36-13 63Z" fill="#5f9a86"/><path d="M326 142h26l-4 41h-18Z" fill="#c98b4a"/>
 <svg class="me" x="32" y="60" width="101" height="123"><use href="#chair"/></svg><g transform="translate(328 0) scale(-1 1)"><svg class="you" x="0" y="60" width="101" height="123"><use href="#chair"/></svg></g>
@@ -147,20 +187,23 @@ function progress(p, hide) { $("#bar").style.setProperty("--p", p); $("#bar").hi
 function sync() {
   next.disabled = !isOk(steps()[cur]);
   if ($("#medsBox")) $("#medsBox").hidden = A.meds !== "Да";
+  if ($("#u18")) $("#u18").hidden = !(/^\d\d$/.test(A.age || "") && +A.age < 18);
+  save();
 }
 function render() {
   const list = steps(), s = list[cur];
+  langBar(s === "person"); back.textContent = tr("Назад","Orqaga");
   lock = false; main.className = s === "intro" ? "mid" : "";
   progress(cur / (list.length - 1), s === "person" || s === "intro");
   if (typeof s === "string") {
     const d = S[s];
     main.innerHTML = `${s === "person" || s === "intro" ? room() : ""}<h1 tabindex="-1">${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ""}${d.body()}`;
-    next.textContent = d.btn || "Далее";
+    next.textContent = d.btn || tr("Далее","Davom etish");
   } else {
-    const T = TESTS[s.t];
-    main.innerHTML = `<p>${T.hint}<br>Вопрос ${s.i + 1} из ${T.items.length}</p><h1 tabindex="-1">${T.items[s.i]}</h1>` +
-      T.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("");
-    next.textContent = "Далее";
+    const Q = T(s.t);
+    main.innerHTML = `<p>${Q.hint}<br>${tr(`Вопрос ${s.i + 1} из ${Q.items.length}`,`${Q.items.length} ta savoldan ${s.i + 1}-savol`)}</p><h1 tabindex="-1">${Q.items[s.i]}</h1>` +
+      Q.opts.map(([l, v]) => `<button type="button" class="opt" data-ans="${v}" aria-pressed="${A[s.t][s.i] === v}">${l}</button>`).join("");
+    next.textContent = tr("Далее","Davom etish");
   }
   main.querySelectorAll("[data-k]").forEach(e => e.value = A[e.dataset.k] || "");
   back.hidden = cur === 0; next.hidden = false;
@@ -172,10 +215,10 @@ function advance() {
   cur === steps().length - 1 ? send() : go(cur + 1);
 }
 async function send() {
-  state = "sending"; next.disabled = back.disabled = true; next.textContent = "Отправляем…";
+  state = "sending"; next.disabled = back.disabled = true; next.textContent = tr("Отправляем…","Yuborilmoqda…");
   main.querySelectorAll(".opt").forEach(b => b.disabled = true);
   $("#err")?.remove();
-  const used = testsFor(A.topic), data = { ...A, website: $("#hp").value };
+  const used = testsFor(A.topic), data = { ...A, age: +A.age, lang: tr("Русский","Узбекский"), website: $("#hp").value };
   for (const t in TESTS) if (!used.includes(t)) data[t] = [];
   if (A.meds !== "Да") data.medsText = "";
   try {
@@ -186,36 +229,71 @@ async function send() {
     done();
   } catch {
     state = "form"; back.disabled = false; render();
-    main.insertAdjacentHTML("beforeend", `<p id="err" class="err" role="alert">Не удалось отправить ответы. Они остались на этой странице. Проверьте интернет и попробуйте ещё раз.</p>`);
-    next.textContent = "Отправить ещё раз";
+    main.insertAdjacentHTML("beforeend", `<p id="err" class="err" role="alert">${tr("Не удалось отправить ответы. Они остались на этой странице. Проверьте интернет и попробуйте ещё раз.","Javoblarni yuborib bo‘lmadi. Ular shu sahifada saqlanib turibdi. Internetni tekshirib, yana urinib ko‘ring.")}</p>`);
+    next.textContent = tr("Отправить ещё раз","Qayta yuborish");
   }
 }
 function done() {
-  state = "done"; main.className = "mid"; progress(1, true); back.hidden = next.hidden = true;
+  state = "done"; drop(); main.className = "mid"; progress(1, true); back.hidden = next.hidden = true;
   main.innerHTML = room(true) + (CONFIG.ENDPOINT
-    ? `<h1 tabindex="-1">Спасибо, анкета отправлена</h1><p>Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.</p><p>Страницу можно закрыть.</p>`
+    ? `<h1 tabindex="-1">${tr("Спасибо, анкета отправлена","Rahmat, so‘rovnoma yuborildi")}</h1><p>${tr("Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.","Psixolog javoblaringizni o‘qib chiqadi va siz ko‘rsatgan aloqa orqali bog‘lanadi.")}</p><p>${tr("Страницу можно закрыть.","Sahifani yopishingiz mumkin.")}</p>`
     : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`);
   scrollTo(0, 0); $("h1").focus({ preventScroll: true });
 }
 main.addEventListener("input", e => { if (e.target.dataset.k) { A[e.target.dataset.k] = e.target.value; sync(); } });
 main.addEventListener("click", e => {
   const b = e.target.closest(".opt"); if (!b || lock || state !== "form") return;
-  const press = () => main.querySelectorAll(".opt").forEach(n => n.setAttribute("aria-pressed", n === b));
+  const press = () => main.querySelectorAll(b.dataset.pick ? `[data-pick="${b.dataset.pick}"]` : ".opt").forEach(n => n.setAttribute("aria-pressed", n === b));
   if (b.dataset.check) { const k = b.dataset.check; A[k] = !A[k]; b.setAttribute("aria-pressed", A[k]); }
   else if (b.dataset.pick) { A[b.dataset.pick] = b.dataset.pick === "severity" ? +b.dataset.v : b.dataset.v; press(); }
   else { const s = steps()[cur]; A[s.t][s.i] = +b.dataset.ans; press(); lock = true; setTimeout(advance, 220); }
   sync();
 });
-next.onclick = () => { if (!lock && state === "form") advance(); };
-back.onclick = () => { if (!lock && state === "form") history.back(); };
+next.onclick = () => { if (state === "resume") return resume(); if (!lock && state === "form") advance(); };
+back.onclick = () => { if (state === "resume") { drop(); draft = null; state = "form"; return render(); } if (!lock && state === "form") history.back(); };
 addEventListener("popstate", e => {
   if (state !== "form") { if (state === "sending") history.pushState({ i: cur }, ""); return; }
   const list = steps(), bad = list.findIndex(s => !isOk(s));
   cur = Math.min(e.state?.i ?? 0, list.length - 1, bad < 0 ? Infinity : bad); render();
 });
-addEventListener("beforeunload", e => { if (state !== "done" && filled("first")) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (state === "form" && filled("first") && !saved) e.preventDefault(); });
+
+/* ===== ЯЗЫК И ЧЕРНОВИК ===== */
+function setLang(l) { L = CONFIG.USE_UZBEK ? l : "ru"; l = L; S = screens(); document.documentElement.lang = l; document.title = S.person.h; }
+function langBar(on) {
+  $("#lang").hidden = !on || !CONFIG.USE_UZBEK;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L));
+}
+$("#lang").onclick = e => { const l = e.target.dataset.lang; if (l) { setLang(l); state === "resume" ? ask() : render(); } };
+
+// Черновик живёт в браузере клиента: пишется после согласия, стирается после отправки или через сутки
+const KEY = "anketa-draft-1";
+let saved = false;
+function drop() { saved = false; try { localStorage.removeItem(KEY); } catch {} }
+function save() {
+  if (state !== "form") return;
+  if (!A.consent || !A.age18) return drop();
+  try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), cur, L, A })); saved = true; } catch { saved = false; }
+}
+function readDraft() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Date.now() - d.at < 864e5 && d.A.id) return d; } catch {}
+  drop(); return null;
+}
+function ask() {
+  langBar(true); progress(0, true); main.className = "mid"; next.disabled = false;
+  main.innerHTML = room() + `<h1 tabindex="-1">${tr("Продолжить анкету?","So‘rovnomani davom ettirasizmi?")}</h1><p>${tr("На этом устройстве есть незаконченная анкета. Можно продолжить с того же места.","Bu qurilmada tugallanmagan so‘rovnoma bor. To‘xtagan joyingizdan davom ettirishingiz mumkin.")}</p>`;
+  back.textContent = tr("Начать заново","Boshidan boshlash"); next.textContent = tr("Продолжить","Davom ettirish");
+}
+function resume() {
+  Object.assign(A, draft.A); state = "form";
+  const list = steps(), bad = list.findIndex(s => !isOk(s)), to = Math.min(draft.cur, list.length - 1, bad < 0 ? Infinity : bad);
+  for (let i = 1; i <= to; i++) history.pushState({ i }, ""); // чтобы «Назад» работала как обычно
+  cur = to; render();
+}
 history.replaceState({ i: 0 }, "");
-render();
+let draft = readDraft();
+setLang(draft?.L || (new URLSearchParams(location.search).get("lang") || navigator.language).startsWith("uz") && "uz" || "ru");
+if (draft) { state = "resume"; ask(); } else render();
 </script>
 </body>
 </html>
