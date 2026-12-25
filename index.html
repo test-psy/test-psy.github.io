@@ -9,7 +9,7 @@
 <meta name="description" content="Займёт 5–8 минут.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Анкета перед консультацией">
-<meta property="og:description" content="Займёт 5–8 минут.">
+<meta property="og:description" content="Займёт 5–8 минут. Можно на русском или узбекском.">
 <meta property="og:url" content="https://test-psy.github.io/">
 <meta property="og:image" content="https://test-psy.github.io/preview.png">
 <meta property="og:image:width" content="1200">
@@ -92,8 +92,8 @@ const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbw1p4potDMimv7vq8NeUlXZiIg9H8BjeUllDLgZVmaxNSalchBN4ZU6VMx2hb8eazcnrw/exec",
   // Лицензия WHO-5 некоммерческая. Если для платной практики она не подходит, поставьте false.
   USE_WHO5: true,
-  // Узбекская версия. Включить (true) после проверки перевода носителем языка
-  USE_UZBEK: false
+  // Узбекская версия. false скрывает переключатель языка
+  USE_UZBEK: true
 };
 
 /* ===== ТЕСТЫ (тексты и ключи: см. ИСТОЧНИКИ.md) ===== */
@@ -114,17 +114,17 @@ const TESTS = {
 // Узбекский перевод наш, проверенных узбекских версий этих тестов не нашлось. Порядок и баллы те же, что выше
 const UZ = {
   who5: { hint: "So‘nggi ikki hafta davomida", src: "WHO-5. © JSST, 2024. Litsenziya: CC BY-NC-SA 3.0 IGO. Bu tarjima JSST tomonidan tayyorlanmagan. JSST uning mazmuni va aniqligi uchun javobgar emas. Ingliz tilidagi asl nusxa majburiy va haqiqiy hisoblanadi.",
-    opts: ["Har doim","Ko‘pincha","Vaqtning yarmidan ko‘pida","Vaqtning yarmidan kamida","Ba’zan","Hech qachon"],
+    opts: ["Har doim","Vaqtning ko‘p qismida","Vaqtning yarmidan ko‘pida","Vaqtning yarmidan kamida","Ba’zan","Hech qachon"],
     items: ["Kayfiyatim yaxshi bo‘ldi, o‘zimni quvnoq his qildim","O‘zimni xotirjam va erkin his qildim","O‘zimni faol va g‘ayratli his qildim","Uyg‘onganimda o‘zimni tetik va yaxshi dam olgan his qildim","Kundalik hayotim men uchun qiziqarli narsalarga boy bo‘ldi"] },
   gad7: { hint: "So‘nggi 2 hafta davomida bu holat sizni qanchalik tez-tez bezovta qildi?", src: "GAD-7. R. L. Spitzer, J. B. Williams, K. Kroenke va hamkasblari. Norasmiy tarjima.",
     opts: ["Umuman bo‘lmadi","Bir necha kun","Kunlarning yarmidan ko‘pida","Deyarli har kuni"],
-    items: ["Asabiylashish, xavotir yoki kuchli taranglik hissi","Xavotirni to‘xtata olmaslik yoki jilovlay olmaslik","Turli narsalar haqida haddan tashqari ko‘p xavotirlanish","Bo‘shashib, tinchlana olmaslik","Bir joyda tinch o‘tira olmaydigan darajada bezovta bo‘lish","Tez jahl chiqishi yoki tez asabiylashish","Qandaydir dahshatli narsa yuz beradigandek qo‘rqish"] },
+    items: ["Xavotir, bezovtalik yoki kuchli asabiy taranglik hissi","Xavotirni to‘xtata olmaslik yoki jilovlay olmaslik","Turli narsalar haqida haddan tashqari ko‘p xavotirlanish","Bo‘shashib, tinchlana olmaslik","Bir joyda tinch o‘tira olmaydigan darajada bezovta bo‘lish","Jahlingiz tez chiqishi yoki arzimagan narsadan g‘ashingiz kelishi","Qandaydir dahshatli narsa yuz beradigandek qo‘rqish"] },
   rses: { hint: "O‘zingiz haqingizdagi bu fikrga qanchalik qo‘shilasiz?", src: "M. Rozenbergning o‘zini baholash shkalasi. Norasmiy tarjima.",
     opts: ["Mutlaqo qo‘shilmayman","Qo‘shilmayman","Qo‘shilaman","To‘liq qo‘shilaman"],
-    items: ["Umuman olganda, o‘zimdan mamnunman","Ba’zan o‘zimni hech narsaga arzimaydigan odamdek his qilaman","Menda bir qator yaxshi fazilatlar bor, deb o‘ylayman","Ko‘p ishlarni boshqa odamlardan kam bo‘lmagan darajada uddalay olaman","Menda faxrlanadigan narsa ko‘p emas, deb o‘ylayman","Ba’zan o‘zimni keraksiz his qilaman","O‘zimni qadrli va boshqalar bilan teng inson deb bilaman","O‘zimni ko‘proq hurmat qilishni istardim","Umuman olganda, o‘zimni omadsiz odam deb hisoblayman","O‘zimga yaxshi munosabatdaman"] },
+    items: ["Umuman olganda, o‘zimdan mamnunman","Ba’zan o‘zimni hech narsaga arzimaydigan odamdek his qilaman","Menda bir qator yaxshi fazilatlar bor, deb o‘ylayman","Ko‘p ishlarni boshqalar qatori yaxshi uddalay olaman","Menda faxrlanadigan narsa ko‘p emas, deb o‘ylayman","Ba’zan o‘zimni befoyda odamdek his qilaman","O‘zimni qadrli va boshqalar bilan teng inson deb bilaman","O‘zimni ko‘proq hurmat qilishni istardim","Umuman olganda, o‘zimni omadsiz odam deb hisoblayman","O‘zimga nisbatan ijobiy munosabatdaman"] },
   phq9: { hint: "So‘nggi 2 hafta davomida bu holat sizni qanchalik tez-tez bezovta qildi?", src: "PHQ-9. R. L. Spitzer, J. B. Williams, K. Kroenke va hamkasblari. Norasmiy tarjima.",
     opts: ["Umuman bo‘lmadi","Bir necha kun","Kunlarning yarmidan ko‘pida","Deyarli har kuni"],
-    items: ["Odatdagi ishlarga qiziqish yoki ulardan zavqlanish kamaygani","Tushkunlik yoki umidsizlik hissi","Uyqu bilan bog‘liq muammolar (uxlab qololmaslik, erta uyg‘onib ketish yoki haddan tashqari ko‘p uxlash)","Charchoq yoki kuch-quvvat yetishmasligi","Ishtaha yo‘qligi yoki ortiqcha ovqat yeyish","O‘zingiz haqingizda yomon fikrda bo‘lish yoki oilangizning umidini oqlay olmagandek his qilish","Diqqatni jamlash qiyinligi (masalan, o‘qiyotganda yoki televizor ko‘rayotganda)","Harakat yoki nutqingiz boshqalar sezadigan darajada sekinlashgani yoki, aksincha, odatdagidan ancha bezovta va serharakat bo‘lib qolganingiz","O‘lib ketishni istash yoki o‘zingizga zarar yetkazish haqidagi o‘ylar"] }
+    items: ["Odatdagi ishlarga qiziqish va ulardan zavqlanishning kamayishi","Tushkunlik yoki umidsizlik hissi","Uyqu bilan bog‘liq muammolar (uxlay olmaslik, erta uyg‘onib ketish yoki haddan tashqari ko‘p uxlash)","Charchoq yoki kuch-quvvat yetishmasligi","Ishtaha pastligi yoki ortiqcha ovqat yeyish","O‘zingiz haqingizda yomon fikrda bo‘lish yoki oilangizning umidini oqlay olmagandek his qilish","Diqqatni jamlash qiyinligi (masalan, o‘qiyotganda yoki televizor ko‘rayotganda)","Harakat yoki nutqingiz boshqalar sezadigan darajada sekinlashgani yoki, aksincha, odatdagidan ancha bezovta va serharakat bo‘lib qolganingiz","O‘lishni istash yoki o‘zingizga zarar yetkazish haqidagi o‘ylar"] }
 };
 const TOPICS = ["Тревога","Самооценка, самокритика","Стресс, выгорание","Подавленность","Отношения","Утрата","Другое"];
 // Всем одинаковая основа, при теме самооценки добавляется шкала Розенберга
@@ -145,23 +145,23 @@ const T = t => L === "uz" ? { ...TESTS[t], ...UZ[t], opts: TESTS[t].opts.map(([,
 // В ответах и таблице всегда русские значения, переводятся только подписи
 const screens = () => ({
   person: { h: tr("Анкета перед консультацией","Konsultatsiyadan oldingi so‘rovnoma"), p: tr("Займёт 5–8 минут. Сначала познакомимся.","5–8 daqiqa vaqt oladi. Avval tanishib olaylik."), ok: () => filled("first") && filled("last") && okAge() && okContact(),
-    body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yosh"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
+    body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yoshingiz"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
   consent: { h: tr("Подтвердите два пункта","Ikki bandni tasdiqlang"), p: tr("Без них анкету нельзя продолжить.","Ularsiz so‘rovnomani davom ettirib bo‘lmaydi."), btn: tr("Начать","Boshlash"), ok: () => A.age18 && A.consent,
-    body: () => check("age18",tr("Мне есть 18 лет","Men 18 yoshga to‘lganman")) + check("consent",tr("Разрешаю обработку моих данных","Ma’lumotlarimni qayta ishlashga roziman")) +
+    body: () => check("age18",tr("Мне есть 18 лет","Men 18 yoshga to‘lganman")) + check("consent",tr("Разрешаю обработку моих данных","Ma’lumotlarim qayta ishlanishiga roziman")) +
       `<p>${tr("Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.","Ismingiz, aloqa ma’lumotingiz va javoblaringiz, jumladan o‘zingizni qanday his qilayotganingiz haqidagi javoblar, psixologingizning yopiq Google jadvaliga tushadi. Ular faqat uchrashuvga tayyorgarlik ko‘rish uchun kerak. Istalgan paytda psixologdan ularni o‘chirishni so‘rashingiz mumkin.")}</p><p>${tr("До отправки черновик хранится только на этом устройстве, после отправки стирается.","Yuborilguncha qoralama faqat shu qurilmada saqlanadi, yuborilgandan keyin o‘chiriladi.")}</p><p>${tr("Анкета не ставит диагноз: результаты вы обсудите вместе.","So‘rovnoma tashxis qo‘ymaydi: natijalarni psixolog bilan birga muhokama qilasiz.")}</p><details class="src"><summary>${tr("Источники тестов","Testlar manbalari")}</summary>${Object.keys(TESTS).map(t => `<p>${T(t).src}</p>`).join("")}</details>` },
   topic: { h: tr("С чем вы хотите прийти?","Qanday masala bilan kelmoqchisiz?"), p: tr("Выберите самое важное сейчас.","Hozir siz uchun eng muhimini tanlang."), ok: () => A.topic, body: () => choice("topic", TOPICS, ["Xavotir","O‘ziga baho berish, o‘zini tanqid qilish","Stress, hissiy toliqish","Tushkunlik","Munosabatlar","Judolik, yo‘qotish","Boshqa"]) },
   story: { h: tr("Расскажите своими словами","O‘z so‘zlaringiz bilan aytib bering"), p: tr("Можно коротко, как получится.","Qisqacha yozsangiz ham bo‘ladi."), ok: () => filled("story"), body: () => area("story",tr("Что вас беспокоит?","Sizni nima bezovta qilyapti?")) },
   since: { h: tr("Как давно это беспокоит?","Bu sizni qachondan beri bezovta qilyapti?"), ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"],["Bir oydan kam","Bir oydan yarim yilgacha","Yarim yildan bir yilgacha","Bir yildan ko‘p"]) },
   severity: { h: tr("Насколько это мешает жить?","Bu hayotingizga qanchalik xalaqit beryapti?"), ok: () => A.severity != null,
-    body: () => `<div class="sc">${[...Array(11).keys()].map(n => opt("severity", n, n)).join("")}</div><p class="ends"><span>${tr("0 – не мешает","0 – xalaqit bermayapti")}</span><span>${tr("10 – очень сильно","10 – juda qattiq")}</span></p>` },
+    body: () => `<div class="sc">${[...Array(11).keys()].map(n => opt("severity", n, n)).join("")}</div><p class="ends"><span>${tr("0 – не мешает","0 – xalaqit bermayapti")}</span><span>${tr("10 – очень сильно","10 – juda kuchli")}</span></p>` },
   intro: { h: tr("Теперь о вашем состоянии","Endi ahvolingiz haqida"), p: tr("Короткие вопросы о последних двух неделях. Некоторые могут быть непростыми. Отвечайте как есть, правильных ответов нет.","So‘nggi ikki hafta haqida qisqa savollar. Ba’zilariga javob berish oson bo‘lmasligi mumkin. Boricha javob bering, to‘g‘ri yoki noto‘g‘ri javob yo‘q."), ok: () => true, body: () => "" },
-  past: { h: tr("Обращались ли вы раньше к психологу или психотерапевту?","Avval psixolog yoki psixoterapevtga murojaat qilganmisiz?"), ok: () => A.past, body: () => choice("past",["Нет","Да, раньше","Да, сейчас тоже хожу"],["Yo‘q","Ha, avval","Ha, hozir ham qatnayapman"]) },
+  past: { h: tr("Обращались ли вы раньше к психологу или психотерапевту?","Ilgari psixolog yoki psixoterapevtga murojaat qilganmisiz?"), ok: () => A.past, body: () => choice("past",["Нет","Да, раньше","Да, сейчас тоже хожу"],["Yo‘q","Ha, ilgari","Ha, hozir ham qatnayapman"]) },
   meds: { h: tr("Принимаете ли вы сейчас препараты для психического состояния или сна?","Hozir ruhiy holat yoki uyqu uchun dori ichyapsizmi?"), ok: () => A.meds,
     body: () => choice("meds",["Нет","Да","Не хочу отвечать"],["Yo‘q","Ha","Javob berishni xohlamayman"]) + `<div id="medsBox">${field("medsText",tr("Какие, если хотите указать","Qaysi dorilar (xohlasangiz yozing)"),"off")}</div>` },
-  goal: { h: tr("Какого результата вы хотите?","Qanday natijaga erishmoqchisiz?"), p: tr("Что должно измениться, чтобы вы поняли: консультации помогли? Можно пропустить.","Nima o‘zgarsa, konsultatsiyalar yordam berganini bilasiz? O‘tkazib yuborish mumkin."), ok: () => true, body: () => area("goal",tr("Мой результат","Men kutgan natija")) },
-  safety: { h: tr("Бывают ли у вас сейчас мысли о том, чтобы причинить себе вред или уйти из жизни?","Hozir o‘zingizga zarar yetkazish yoki hayotdan ketish haqida o‘ylaysizmi?"), ok: () => A.safety,
+  goal: { h: tr("Какого результата вы хотите?","Qanday natijaga erishmoqchisiz?"), p: tr("Что должно измениться, чтобы вы поняли: консультации помогли? Можно пропустить.","Nima o‘zgarsa, konsultatsiyalar yordam berganini bilasiz? O‘tkazib yuborish mumkin."), ok: () => true, body: () => area("goal",tr("Мой результат","Men kutayotgan natija")) },
+  safety: { h: tr("Бывают ли у вас сейчас мысли о том, чтобы причинить себе вред или уйти из жизни?","Hozirgi paytda sizda o‘zingizga zarar yetkazish yoki o‘z joningizga qasd qilish haqida o‘ylar bo‘ladimi?"), ok: () => A.safety,
     body: () => choice("safety",["Нет","Да, иногда","Да, часто","Не хочу отвечать"],["Yo‘q","Ha, ba’zan","Ha, tez-tez","Javob berishni xohlamayman"]) },
-  reach: { h: tr("Как с вами удобнее связаться?","Siz bilan qanday bog‘langan qulay?"), btn: tr("Отправить","Yuborish"), ok: () => A.how && A.when,
+  reach: { h: tr("Как с вами удобнее связаться?","Siz bilan qanday bog‘lanish qulay?"), btn: tr("Отправить","Yuborish"), ok: () => A.how && A.when,
     body: () => `<div class="two">${choice("how",["Звонок","Сообщение"],["Qo‘ng‘iroq","Xabar"])}</div><h2>${tr("Когда?","Qachon?")}</h2>${choice("when",["Утром","Днём","Вечером","В любое время"],["Ertalab","Kunduzi","Kechqurun","Istalgan vaqtda"])}` }
 });
 function steps() {
