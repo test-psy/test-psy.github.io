@@ -44,7 +44,7 @@ h1:focus-visible{outline:0}
 <body>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 <main id="main"></main>
-<div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
 <footer><button id="back" type="button">Назад</button><button id="next" type="button">Далее</button></footer>
 <noscript>Для анкеты нужен включённый JavaScript.</noscript>
 
@@ -78,11 +78,13 @@ const TOPICS = {"Тревога":"gad7","Самооценка, самокрит�
 const $ = s => document.querySelector(s), main = $("#main"), next = $("#next"), back = $("#back");
 const A = { id: crypto.randomUUID(), age18: false, consent: false, who5: [], gad7: [], rses: [], dass21: [] };
 let cur = 0, state = "form", lock = false;
+// Номер (от 7 цифр) или имя в Telegram (от 4 латинских знаков): иначе с клиентом не связаться
+const okContact = () => /(\d\D*){7}|[a-z]\w{3}/i.test(A.contact || "");
 const filled = k => !!(A[k] || "").trim();
 
 const S = {
-  person: { h: "Анкета перед консультацией", p: "Займёт 5–8 минут. Сначала познакомимся.", ok: () => filled("first") && filled("last") && filled("contact"),
-    body: () => field("first","Имя","given-name") + field("last","Фамилия","family-name") + field("contact","Телефон или Telegram","off") },
+  person: { h: "Анкета перед консультацией", p: "Займёт 5–8 минут. Сначала познакомимся.", ok: () => filled("first") && filled("last") && okContact(),
+    body: () => field("first","Имя","given-name") + field("last","Фамилия","family-name") + field("contact","Телефон или Telegram","off") + `<p>Например: +998 90 123-45-67 или @username. По этому контакту психолог свяжется с вами.</p>` },
   consent: { h: "Подтвердите два пункта", p: "Без них анкету нельзя продолжить.", btn: "Начать", ok: () => A.age18 && A.consent,
     body: () => check("age18","Мне есть 18 лет") + check("consent","Разрешаю обработку моих данных") +
       `<p>Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.</p><p>Анкета не ставит диагноз: результаты вы обсудите вместе.</p>` },
@@ -140,7 +142,7 @@ async function send() {
   state = "sending"; next.disabled = back.disabled = true; next.textContent = "Отправляем…";
   main.querySelectorAll(".opt").forEach(b => b.disabled = true);
   $("#err")?.remove();
-  const test = TOPICS[A.topic], data = { ...A, website: $("#website").value };
+  const test = TOPICS[A.topic], data = { ...A, website: $("#hp").value };
   for (const t of ["gad7","rses","dass21"]) if (t !== test) data[t] = [];
   if (!CONFIG.USE_WHO5) data.who5 = [];
   if (A.meds !== "Да") data.medsText = "";
