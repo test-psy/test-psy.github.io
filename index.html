@@ -78,6 +78,15 @@ footer button{min-height:56px;border-radius:10px;font:600 var(--t) var(--h);curs
 .src p{font-size:13px;margin-bottom:8px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 h1:focus-visible{outline:0}
+/* Письмо после отправки */
+.sent{margin-bottom:10px}
+.letter{background:#fffdf8;border-radius:4px;padding:26px clamp(18px,5vw,34px) 18px;box-shadow:0 14px 30px -18px #17383a88;margin-bottom:20px;overflow-wrap:anywhere}
+.letter p{font:400 calc(var(--t) + 1px)/1.62 var(--hh);color:var(--ink);margin-bottom:14px}
+.letter mark{background:linear-gradient(transparent 62%,#f4dc9c 62%);color:inherit}
+.letter .ps{border-top:1px solid #e6dfcf;padding-top:14px;margin:0;color:var(--mut)}
+@media(max-width:599px){main.end .room{max-height:16vh}}
+@media(min-width:1000px){.pic main.end{padding:32px 0 12px}}
+main a{color:var(--ac);font-weight:600}
 .hp{position:absolute;left:-9999px}
 [hidden]{display:none!important}
 @media(max-height:700px){.room{max-height:17vh}}
@@ -169,11 +178,11 @@ const tr = (ru, uz) => L === "uz" ? uz : ru;
 const T = t => L === "uz" ? { ...TESTS[t], ...UZ[t], opts: TESTS[t].opts.map(([, v], i) => [UZ[t].opts[i], v]) } : TESTS[t];
 // В ответах и таблице всегда русские значения, переводятся только подписи
 const screens = () => ({
-  person: { h: tr("Анкета перед консультацией","Konsultatsiyadan oldingi so‘rovnoma"), p: tr("Займёт 5–8 минут. Сначала познакомимся.","5–8 daqiqa vaqt oladi. Avval tanishib olaylik."), ok: () => filled("first") && filled("last") && okAge() && okContact(),
+  person: { h: tr("Анкета перед консультацией","Konsultatsiyadan oldingi so‘rovnoma"), p: tr("Займёт 5–8 минут. В конце вас ждёт личное письмо по вашим ответам. Сначала познакомимся.","5–8 daqiqa vaqt oladi. Oxirida javoblaringiz asosida yozilgan shaxsiy xatni o‘qiysiz. Avval tanishib olaylik."), ok: () => filled("first") && filled("last") && okAge() && okContact(),
     body: () => `<div class="two">${field("first",tr("Имя","Ism"),"given-name")}${field("last",tr("Фамилия","Familiya"),"family-name")}</div><div class="two age">${field("age",tr("Возраст","Yoshingiz"),"off",'inputmode="numeric" maxlength="3"')}${field("contact",tr("Телефон или Telegram","Telefon yoki Telegram"),"off")}</div><p id="u18" class="err" role="alert" hidden>${tr("Анкета только для тех, кому уже есть 18 лет.","So‘rovnoma faqat 18 yoshga to‘lganlar uchun.")}</p><p>${tr("Например: +998 90 123-45-67 или anna_petrova, можно без @. По этому контакту психолог свяжется с вами.","Masalan: +998 90 123-45-67 yoki anna_petrova, @ belgisi shart emas. Psixolog siz bilan shu orqali bog‘lanadi.")}</p>` },
   consent: { h: tr("Подтвердите два пункта","Ikki bandni tasdiqlang"), p: tr("Без них анкету нельзя продолжить.","Ularsiz so‘rovnomani davom ettirib bo‘lmaydi."), btn: tr("Начать","Boshlash"), ok: () => A.age18 && A.consent,
     body: () => check("age18",tr("Мне есть 18 лет","Men 18 yoshga to‘lganman")) + check("consent",tr("Разрешаю обработку моих данных","Ma’lumotlarim qayta ishlanishiga roziman")) +
-      `<p>${tr("Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.","Ismingiz, aloqa ma’lumotingiz va javoblaringiz, jumladan o‘zingizni qanday his qilayotganingiz haqidagi javoblar, psixologingizning yopiq Google jadvaliga tushadi. Ular faqat uchrashuvga tayyorgarlik ko‘rish uchun kerak. Istalgan paytda psixologdan ularni o‘chirishni so‘rashingiz mumkin.")}</p><p>${tr("До отправки черновик хранится только на этом устройстве, после отправки стирается.","Yuborilguncha qoralama faqat shu qurilmada saqlanadi, yuborilgandan keyin o‘chiriladi.")}</p><p>${tr("Анкета не ставит диагноз: результаты вы обсудите вместе.","So‘rovnoma tashxis qo‘ymaydi: natijalarni psixolog bilan birga muhokama qilasiz.")}</p><details class="src"><summary>${tr("Источники тестов","Testlar manbalari")}</summary>${Object.keys(TESTS).map(t => `<p>${T(t).src}</p>`).join("")}</details>` },
+      `<p>${tr("Имя, контакт и ответы, включая ответы о самочувствии, попадут в закрытую таблицу Google вашего психолога. Они нужны только для подготовки к встрече. Попросить удалить их можно у психолога в любой момент.","Ismingiz, aloqa ma’lumotingiz va javoblaringiz, jumladan o‘zingizni qanday his qilayotganingiz haqidagi javoblar, psixologingizning yopiq Google jadvaliga tushadi. Ular faqat uchrashuvga tayyorgarlik ko‘rish uchun kerak. Istalgan paytda psixologdan ularni o‘chirishni so‘rashingiz mumkin.")}</p><p>${tr("До отправки черновик хранится только на этом устройстве, после отправки стирается.","Yuborilguncha qoralama faqat shu qurilmada saqlanadi, yuborilgandan keyin o‘chiriladi.")}</p><p>${tr("Анкета не ставит диагноз. В конце вы увидите письмо с кратким итогом, подробно его можно обсудить с психологом.","So‘rovnoma tashxis qo‘ymaydi. Oxirida qisqacha natija yozilgan xatni ko‘rasiz, uni psixolog bilan batafsil muhokama qilish mumkin.")}</p><details class="src"><summary>${tr("Источники тестов","Testlar manbalari")}</summary>${Object.keys(TESTS).map(t => `<p>${T(t).src}</p>`).join("")}</details>` },
   topic: { h: tr("С чем вы хотите прийти?","Qanday masala bilan kelmoqchisiz?"), p: tr("Выберите самое важное сейчас.","Hozir siz uchun eng muhimini tanlang."), ok: () => A.topic, body: () => choice("topic", TOPICS, ["Xavotir","O‘ziga baho berish, o‘zini tanqid qilish","Stress, hissiy toliqish","Tushkunlik","Munosabatlar","Judolik, yo‘qotish","Boshqa"]) },
   story: { h: tr("Расскажите своими словами","O‘z so‘zlaringiz bilan aytib bering"), p: tr("Можно коротко, как получится.","Qisqacha yozsangiz ham bo‘ladi."), ok: () => filled("story"), body: () => area("story",tr("Что вас беспокоит?","Sizni nima bezovta qilyapti?")) },
   since: { h: tr("Как давно это беспокоит?","Bu sizni qachondan beri bezovta qilyapti?"), ok: () => A.since, body: () => choice("since",["Меньше месяца","От месяца до полугода","От полугода до года","Больше года"],["Bir oydan kam","Bir oydan yarim yilgacha","Yarim yildan bir yilgacha","Bir yildan ko‘p"]) },
@@ -259,12 +268,80 @@ async function send() {
     next.textContent = tr("Отправить ещё раз","Qayta yuborish");
   }
 }
+/* ===== ПИСЬМО КЛИЕНТУ: по его ответам, без баллов и диагнозов. Пороги те же, что в таблице ===== */
+const sum = a => a.reduce((s, v) => s + v, 0), rank = (v, cuts) => cuts.filter(c => v >= c).length;
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+// Мысли о вреде себе: вместо письма показываем слова поддержки
+const risky = () => /^Да/.test(A.safety) || A.phq9[8] > 0;
+// Слова клиента о желаемом результате. Тяжёлые слова в письме не повторяем
+function wish() {
+  let g = (A.goal || "").replace(/\s+/g, " ").trim().replace(/^[«"“]+|[.»"”\s]+$/g, "");
+  if (g.length < 3 || /умер|умир|смерт|суицид|самоуб|уби[тй]|покончи|не (хочу |хочется )?жить|(^|[^a-z])o[‘’ʻ'`]?l(ish|im|gim|moq|dir)|joniga/i.test(g)) return "";
+  if (g.length > 120) g = g.slice(0, 120).replace(/\s+\S*$/, "") + "…";
+  return esc(g);
+}
+function letter() {
+  const m = rank(sum(A.phq9), [5, 10, 15]), g = rank(sum(A.gad7), [5, 10, 15]), mark = s => `<mark>${s}</mark>`;
+  const and = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + tr(" и "," va ") + a.at(-1);
+  const since = { "Меньше месяца": tr("Меньше месяца","Bir oydan kam vaqtdan beri"), "От месяца до полугода": tr("Уже несколько месяцев","Bir necha oydan beri"), "От полугода до года": tr("Уже больше полугода","Yarim yildan ortiq vaqtdan beri"), "Больше года": tr("Уже больше года","Bir yildan ortiq vaqtdan beri") }[A.since];
+  // Тема: [что беспокоит, вопрос для начала разговора]
+  const [what, ask] = {
+    "Тревога": [tr("вас беспокоит тревога","sizni xavotir bezovta qilyapti"), tr("Когда тревога отпускает, хотя бы ненадолго?","Xavotir qachon, hech bo‘lmasa qisqa vaqtga, bosiladi?")],
+    "Самооценка, самокритика": [tr("вас беспокоит отношение к себе","sizni o‘zingizga bo‘lgan munosabat bezovta qilyapti"), tr("Чей голос звучит, когда вы себя критикуете?","O‘zingizni tanqid qilganingizda kimning ovozi eshitiladi?")],
+    "Стресс, выгорание": [tr("вас беспокоит стресс","sizni stress bezovta qilyapti"), tr("Что забирает больше всего сил?","Kuchingizni eng ko‘p nima oladi?")],
+    "Подавленность": [tr("вас беспокоит подавленность","sizni tushkunlik bezovta qilyapti"), tr("Когда в последний раз было легче и что тогда было по-другому?","Oxirgi marta qachon yengilroq edi va o‘shanda nima boshqacha edi?")],
+    "Отношения": [tr("вас беспокоят отношения","sizni munosabatlar bezovta qilyapti"), tr("Что вам важно сохранить, а что изменить?","Siz uchun nimani saqlab qolish, nimani o‘zgartirish muhim?")],
+    "Утрата": [tr("вы проживаете утрату","siz yo‘qotishni boshdan kechiryapsiz"), tr("О чём вам сейчас труднее всего говорить?","Hozir nima haqida gapirish sizga eng qiyin?")],
+    "Другое": [tr("вас беспокоит то, о чём вы написали","yozganlaringiz sizni bezovta qilyapti"), tr("Что изменится, когда это решится?","Bu hal bo‘lsa, nima o‘zgaradi?")]
+  }[A.topic];
+  const hard = A.severity >= 7 ? tr(", и это сильно мешает жить",", va bu hayotingizga kuchli xalaqit beryapti") : A.severity >= 4 ? tr(", и это заметно мешает жить",", va bu hayotingizga sezilarli xalaqit beryapti") : "";
+  // Самые частые трудности. Пункт 9 PHQ-9 сюда не попадает никогда
+  const P = [tr("потеря интереса к делам","ishlarga qiziqish yo‘qolishi"), tr("чувство подавленности","tushkunlik hissi"), tr("проблемы со сном","uyqu muammolari"), tr("усталость","charchoq"), tr("проблемы с аппетитом","ishtaha muammolari"), tr("недовольство собой","o‘zingizdan norozilik"), tr("трудности с вниманием","diqqatni jamlash qiyinligi")];
+  const G = [tr("напряжение","asabiy taranglik"), tr("тревожные мысли","xavotirli o‘ylar"), "", tr("неумение расслабиться","bo‘shasha olmaslik"), "", tr("раздражительность","tez jahl chiqishi"), tr("страх, что случится плохое","yomon narsa bo‘lishidan qo‘rqish")];
+  const often = [...P.map((n, i) => [n, A.phq9[i]]), ...G.map((n, i) => [n, A.gad7[i]])].filter(([n, v]) => n && v >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  const state = [[tr("подавленности почти нет","tushkunlik deyarli yo‘q"), tr("подавленность небольшая","tushkunlik biroz bor"), tr("подавленность заметная","tushkunlik sezilarli"), tr("подавленность сильная","tushkunlik kuchli")][m],
+    [tr("тревоги почти нет","xavotir deyarli yo‘q"), tr("тревога небольшая","xavotir biroz bor"), tr("тревога заметная","xavotir sezilarli"), tr("тревога сильная","xavotir kuchli")][g]];
+  let k = 0;
+  if (CONFIG.USE_WHO5) {
+    const w = sum(A.who5) * 4; k = w > 50 ? 0 : w > 28 ? 1 : 2;
+    state.push([tr("сил в основном хватает","kuchingiz asosan yetarli"), tr("сил меньше обычного","kuchingiz odatdagidan kam"), tr("сил очень мало","kuchingiz juda kam")][k]);
+  }
+  const top = Math.max(m, g, k);
+  // На что опереться: только то, что клиент сам отметил как «Совсем нет»
+  const good = [[0, tr("интерес к привычным делам сохраняется","odatdagi ishlarga qiziqishingiz saqlangan")], [2, tr("сон вас не подводит","uyqungiz joyida")], [6, tr("сосредоточиться получается","diqqatingizni jamlay olyapsiz")], [5, tr("вы не ругаете себя","o‘zingizni koyimayapsiz")]].filter(([i]) => A.phq9[i] === 0).slice(0, 2).map(x => mark(x[1]));
+  const goal = wish();
+  return `<p class="sent">${tr("Анкета отправлена. Это письмо для вас","So‘rovnoma yuborildi. Bu xat siz uchun")}</p><div class="letter"><h1 tabindex="-1">${esc(A.first.trim())},</h1>
+<p>${tr("спасибо за честные ответы. Вот что в них видно.","samimiy javoblaringiz uchun rahmat. Ularda mana nima ko‘rinadi.")}</p>
+<p>${mark(since)} ${what}${hard}.${often.length ? " " + tr("За последние две недели чаще всего повторялось вот что: ","So‘nggi ikki haftada eng ko‘p takrorlangani: ") + mark(and(often)) + "." : ""}</p>
+<p>${tr("Если коротко: ","Qisqacha: ")}${mark(state.join(", "))}.${["", "", tr(" Похоже, это время даётся вам непросто."," Bu davr siz uchun oson kechmayotganga o‘xshaydi."), tr(" Похоже, вам сейчас тяжело. Не откладывайте разговор со специалистом: справляться с этим в одиночку не нужно."," Hozir sizga og‘ir bo‘lsa kerak. Mutaxassis bilan suhbatni kechiktirmang: buni yolg‘iz yengish shart emas.")][top]}</p>
+<p>${good.length ? tr("При этом ","Shu bilan birga ") + and(good) + tr(". На это можно опереться.",". Bunga tayanish mumkin.") : tr("Вы нашли силы ответить на все вопросы. Это уже шаг.","Barcha savollarga javob berishga kuch topdingiz. Bu ham bir qadam.")}</p>
+<p>${tr("Ответы показывают, что происходит, но не почему. Это можно спокойно разобрать на консультации, она бесплатная. ","Javoblar nima bo‘layotganini ko‘rsatadi, lekin nega ekanini emas. Buni konsultatsiyada xotirjam ko‘rib chiqish mumkin, u bepul. ")}${goal ? tr("Вы написали, чего хотите: ","Siz nimani xohlashingizni yozdingiz: ") + mark(`«${goal}»`) + tr(". С этого и можно начать разговор.",". Suhbatni shundan boshlash mumkin.") : tr("Начать можно с такого вопроса: ","Mana shunday savoldan boshlash mumkin: ") + mark(ask)}</p>
+<p class="ps">${tr("Это не диагноз, а отражение ваших ответов.","Bu tashxis emas, javoblaringizning aksi.")}</p></div><p>${tr("Письмо есть только на этом экране. Если хотите сохранить его, сделайте снимок.","Xat faqat shu ekranda. Saqlab qolmoqchi bo‘lsangiz, ekran rasmini oling.")}</p>`;
+}
 function done() {
-  state = "done"; drop(); main.className = "mid"; progress(1, true); back.hidden = next.hidden = true;
-  document.body.className = "pic";
-  main.innerHTML = room(true) + "<div>" + (CONFIG.ENDPOINT
-    ? `<h1 tabindex="-1">${tr("Спасибо, анкета отправлена","Rahmat, so‘rovnoma yuborildi")}</h1><p>${tr("Психолог прочитает ваши ответы и свяжется с вами по указанному контакту.","Psixolog javoblaringizni o‘qib chiqadi va siz ko‘rsatgan aloqa orqali bog‘lanadi.")}</p><p>${tr("Страницу можно закрыть.","Sahifani yopishingiz mumkin.")}</p>`
-    : `<h1 tabindex="-1">Тестовый режим</h1><p>Анкета пройдена, но ответы никуда не отправлены: таблица ещё не подключена.</p>`) + "</div>";
+  state = "done"; drop(); main.className = "end"; progress(1, true); back.hidden = true;
+  document.body.className = risky() ? "pic" : "";
+  main.innerHTML = (risky() ? room(true) : "") + "<div>" + (risky()
+    ? `<h1 tabindex="-1">${tr("Спасибо, что рассказали об этом","Bu haqda aytganingiz uchun rahmat")}</h1><p>${tr("Вы отметили мысли о смерти или о том, чтобы причинить себе вред. Это важно, и справляться с этим в одиночку не нужно.","Siz o‘lim yoki o‘zingizga zarar yetkazish haqidagi o‘ylarni belgiladingiz. Bu muhim, va buni yolg‘iz yengishingiz shart emas.")}</p><p>${tr("Анкета отправлена, но психолог может прочитать её не сразу.","So‘rovnoma yuborildi, lekin psixolog uni darhol o‘qimasligi mumkin.")}</p>`
+    : letter()) + (CONFIG.ENDPOINT ? "" : "<p><b>Тестовый режим: ответы никуда не отправлены.</b></p>") + "</div>";
+  next.hidden = next.disabled = false; next.textContent = tr("Записаться на консультацию","Konsultatsiyaga yozilish");
+  scrollTo(0, 0); $("h1").focus({ preventScroll: true });
+}
+// Анкета уже в таблице, кнопка только меняет статус на «Хочет записаться»
+async function book() {
+  state = "booking"; next.disabled = true; next.textContent = tr("Отправляем…","Yuborilmoqda…"); $("#err")?.remove();
+  try {
+    if (CONFIG.ENDPOINT) {
+      const r = await fetch(CONFIG.ENDPOINT, { method: "POST", body: JSON.stringify({ book: true, id: A.id }), signal: AbortSignal.timeout(30000) });
+      if (!(await r.json()).ok) throw 0;
+    }
+  } catch {
+    state = "done"; next.disabled = false; next.textContent = tr("Попробовать ещё раз","Qayta urinish");
+    main.lastElementChild.insertAdjacentHTML("beforeend", `<p id="err" class="err" role="alert">${tr("Не удалось отправить заявку. Анкета уже у психолога. Проверьте интернет и нажмите ещё раз.","Arizani yuborib bo‘lmadi. So‘rovnoma psixologga yetib borgan. Internetni tekshirib, yana bosing.")}</p>`);
+    return $("#err").scrollIntoView({ block: "center" });
+  }
+  state = "booked"; next.hidden = true; document.body.className = "pic"; main.className = "mid";
+  main.innerHTML = room(true) + `<div><h1 tabindex="-1">${tr("Заявка на консультацию принята","Konsultatsiyaga arizangiz qabul qilindi")}</h1><p>${tr("Психолог свяжется с вами по контакту, который вы указали, и вы вместе выберете время.","Psixolog siz ko‘rsatgan aloqa orqali bog‘lanadi va vaqtni birga tanlaysiz.")}</p><p>${tr("Страницу можно закрыть.","Sahifani yopishingiz mumkin.")}</p></div>`;
   scrollTo(0, 0); $("h1").focus({ preventScroll: true });
 }
 main.addEventListener("input", e => { if (e.target.dataset.k) { A[e.target.dataset.k] = e.target.value; sync(); } });
@@ -276,7 +353,7 @@ main.addEventListener("click", e => {
   else { const s = steps()[cur]; A[s.t][s.i] = +b.dataset.ans; press(); lock = true; setTimeout(advance, 220); }
   sync();
 });
-next.onclick = () => { if (state === "resume") return resume(); if (!lock && state === "form") advance(); };
+next.onclick = () => { if (state === "done") return book(); if (state === "resume") return resume(); if (!lock && state === "form") advance(); };
 back.onclick = () => { if (state === "resume") { drop(); draft = null; state = "form"; return render(); } if (!lock && state === "form") history.back(); };
 addEventListener("popstate", e => {
   if (state !== "form") { if (state === "sending") history.pushState({ i: cur }, ""); return; }
